@@ -124,3 +124,6 @@ def test_indice_lista_relatorios_e_omite_identificados(tmp_path):
     assert 'href="2026-09/matriz_2026-09.csv"' in t and 'href="2026-09/relatorio_2026-09_orgao_0100990.html"' in t
     assert "Órgão 0100990 — ORGAO &lt;X&gt;" in t and 'href="2026-09/fichas/ocorrencia_7.html"' in t
     assert "identificado" not in t and 'name="robots" content="noindex' in t
+    assert 'href="como_ler_o_relatorio.html"' in t
+    ex = (tmp_path / "como_ler_o_relatorio.html").read_text(encoding="utf-8")
+    assert "Como ler uma ficha" in ex and "Valor potencial e valor envolvido" in ex and 'name="robots" content="noindex' in ex

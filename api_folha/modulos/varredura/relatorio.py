@@ -474,6 +474,72 @@ def _a(href: str, texto: str) -> str:
     return f'<a href="{html.escape(href)}">{html.escape(texto)}</a>'
 
 
+ARQ_EXPLICACAO = "como_ler_o_relatorio.html"
+
+
+def explicacao() -> Doc:
+    """Página fixa que explica o relatório e a ficha (mesmo conteúdo da seção do LEIAME), para quem lê sem acesso ao código."""
+    def ul(itens: list[str]) -> str:
+        def inline(t: str) -> str:
+            return "".join(f"<strong>{x}</strong>" if i % 2 else x for i, x in enumerate(html.escape(t).split("**")))
+        return "<ul>" + "".join(f"<li>{inline(i)}</li>" for i in itens) + "</ul>"
+
+    d = Doc("Como ler o relatório da varredura da folha")
+    d.p(AVISO)
+    d.h(2, "O que é")
+    d.p("A varredura compara a folha de cada competência com o que se espera dela e registra **ocorrências**: pontos em que a "
+        "folha diverge do esperado. Cada relatório mostra o que está diferente, quanto isso representa, com que evidência, "
+        "qual a solução recomendada e quem responde por ela. Os relatórios não trazem nome de servidor.")
+    d.h(2, "Seções do relatório")
+    d.bruto(ul([
+        "**1. Relatório executivo:** folha analisada, número de ocorrências, valores potencial e envolvido, órgãos e regras de "
+        "maior impacto, evolução das últimas competências e as decisões que exigem a liderança.",
+        "**2. Matriz de divergências e soluções:** uma linha por regra, com a divergência, a evidência típica, a solução "
+        "recomendada, o responsável e os prazos (em dias úteis) de triagem e de decisão.",
+        "**3. Ocorrências do órgão** (só no relatório de um órgão): a lista priorizada pela nota.",
+        "**Qualidade de dados e calibração:** problemas de cadastro e, por regra, quantas ocorrências foram confirmadas ou "
+        "descartadas e se a regra já pode sair do modo sombra.",
+    ]))
+    d.h(2, "Valor potencial e valor envolvido")
+    d.p(NOTA_VALORES)
+    d.p("As duas colunas ficam sempre separadas e o valor envolvido nunca entra na soma do potencial. Ocorrência **superada** "
+        "(a regra não encontrou mais o fato) não entra no relatório.")
+    d.h(2, "Criticidade e modo sombra")
+    d.p("Cada ocorrência recebe uma **nota** e, por ela, uma classe: Crítica, Alta, Média ou Baixa. Enquanto uma regra está em "
+        "**modo sombra** (precisão ainda não validada com a Folha), o que seria Crítica ou Alta aparece como Média, e a ficha "
+        "mostra a classe pela nota. A promoção da regra a produção é sempre uma decisão humana.")
+    d.h(2, "Arquivos gerados por competência")
+    d.tabela(["Arquivo", "Conteúdo"], [
+        ["relatorio_AAAA-MM.html e .md", "O relatório completo. O HTML abre com duplo clique, sem depender de nada externo"],
+        ["matriz_AAAA-MM.csv, ocorrencias_AAAA-MM.csv", "Para planilha: ponto e vírgula, decimal com vírgula"],
+        ["fichas/ocorrencia_<id>.html e .json", "A ficha de cada ocorrência: as 50 de maior nota e todas as Críticas e Altas"],
+    ])
+    d.p("Na competência, cada ocorrência conta uma vez e só com o que contribuiu naquele mês.")
+    d.h(2, "Como ler uma ficha")
+    d.p("A ficha tem oito partes:")
+    d.bruto(ul([
+        "**1. Identificação:** código (chave), regra e versão, competências, órgão, matrícula ou chave técnica da pessoa, "
+        "trilhas e modo.",
+        "**2. Divergência:** o **encontrado** (descrição do achado) ao lado do **esperado** (campo esperado do catálogo).",
+        "**3. Evidência:** as linhas de origem (competência, órgão, matrícula, componentes e valores, sem nome), mais blocos "
+        "como o grupo comparável (estatísticas do grupo), o histórico do vínculo, a regra sobreposta (outra regra que apontou o "
+        "mesmo fato e entrou só como evidência) e a limitação (por exemplo, homônimos na chave da pessoa).",
+        "**4. Memória de cálculo:** uma linha por competência, com os números usados e o limite aplicado, para refazer a conta à mão.",
+        "**5. Impacto:** valor potencial e valor envolvido por competência, o total e o valor mensal atual.",
+        "**6. Criticidade:** a classe e a nota, com cada fator e seus pontos; se foi rebaixada por estar em sombra; "
+        "se foi limitada pelo teto da regra.",
+        "**7. Tratamento:** solução recomendada, responsável e prazos.",
+        "**8. Histórico e resultado:** os eventos (gerada, atualizada, decisões, manifestação), o status, o valor validado e o decisor.",
+    ]))
+    d.h(2, "Cuidados")
+    d.bruto(ul([
+        "Uma ocorrência é um indício a verificar, não uma conclusão. Nada aqui autoriza suspensão, desconto ou cobrança sem "
+        "análise, notificação do servidor e prazo de manifestação.",
+        "Os relatórios não têm nome, mas têm matrícula e valores: guarde-os em local com acesso controlado.",
+    ]))
+    return d
+
+
 def indice(pasta: Path = PASTA) -> Path:
     """Grava `pasta/index.html` com links para os relatórios, CSVs e fichas já gerados (só lê arquivos, não o banco).
 
@@ -481,6 +547,7 @@ def indice(pasta: Path = PASTA) -> Path:
     """
     doc = Doc("Varredura da folha: relatórios")
     doc.p("Relatórios pseudonimizados (sem nome de servidor). " + AVISO)
+    doc.bruto(f'<p>{_a(ARQ_EXPLICACAO, "Como ler o relatório e a ficha de ocorrência")}: explicação das seções, dos valores e da ficha.</p>')
     comps = sorted((d for d in pasta.iterdir() if d.is_dir() and re.fullmatch(r"\d{4}-\d{2}", d.name)), reverse=True)
     if not comps:
         doc.p("Nenhum relatório gerado ainda.")
@@ -519,5 +586,6 @@ def indice(pasta: Path = PASTA) -> Path:
     doc.p(f"Índice gerado em {datetime.now():%d/%m/%Y %H:%M} por python main.py varredura indice.")
     saida = pasta / "index.html"
     pasta.mkdir(parents=True, exist_ok=True)
+    (pasta / ARQ_EXPLICACAO).write_text(explicacao().html(), encoding="utf-8", newline="")
     saida.write_text(doc.html(), encoding="utf-8", newline="")
     return saida

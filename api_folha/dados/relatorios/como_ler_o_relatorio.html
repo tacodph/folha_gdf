@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Como ler o relatório da varredura da folha</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:24px auto;max-width:1200px;padding:0 16px;color:#1d2733;background:#fff;line-height:1.45}
+h1{font-size:1.6em;border-bottom:3px solid #1f4e79;padding-bottom:6px} h2{color:#1f4e79;margin-top:1.8em} h3{color:#33475b}
+.t{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:.9em;margin:8px 0 16px}
+th,td{border:1px solid #d0d7de;padding:5px 8px;vertical-align:top;text-align:left} th{background:#eef3f8}
+td.n,th.n{text-align:right;white-space:nowrap} tr:nth-child(even) td{background:#f8fafc}
+a{color:#1f4e79} summary{cursor:pointer;font-weight:600;margin:8px 0}
+p{margin:.5em 0} @media print{body{margin:0} h2{page-break-after:avoid}}
+</style></head><body><h1>Como ler o relatório da varredura da folha</h1>
+<p>Planejamento técnico sujeito à validação humana. Nenhuma ocorrência é conclusão, nem autoriza suspensão, desconto ou cobrança sem análise, notificação do servidor e prazo de manifestação.</p>
+<h2>O que é</h2>
+<p>A varredura compara a folha de cada competência com o que se espera dela e registra <strong>ocorrências</strong>: pontos em que a folha diverge do esperado. Cada relatório mostra o que está diferente, quanto isso representa, com que evidência, qual a solução recomendada e quem responde por ela. Os relatórios não trazem nome de servidor.</p>
+<h2>Seções do relatório</h2>
+<ul><li><strong>1. Relatório executivo:</strong> folha analisada, número de ocorrências, valores potencial e envolvido, órgãos e regras de maior impacto, evolução das últimas competências e as decisões que exigem a liderança.</li><li><strong>2. Matriz de divergências e soluções:</strong> uma linha por regra, com a divergência, a evidência típica, a solução recomendada, o responsável e os prazos (em dias úteis) de triagem e de decisão.</li><li><strong>3. Ocorrências do órgão</strong> (só no relatório de um órgão): a lista priorizada pela nota.</li><li><strong>Qualidade de dados e calibração:</strong> problemas de cadastro e, por regra, quantas ocorrências foram confirmadas ou descartadas e se a regra já pode sair do modo sombra.</li></ul>
+<h2>Valor potencial e valor envolvido</h2>
+<p><strong>Valor potencial</strong> é o que a regra calcula como possivelmente indevido (excedente de teto, parcela sem fundamento, repetição). <strong>Valor envolvido</strong> é o montante do desvio sinalizado (variação, diferença): não é indevido por si e nunca entra na soma do potencial. Cada ocorrência conta uma vez; na competência entra só o que ela contribuiu naquele mês.</p>
+<p>As duas colunas ficam sempre separadas e o valor envolvido nunca entra na soma do potencial. Ocorrência <strong>superada</strong> (a regra não encontrou mais o fato) não entra no relatório.</p>
+<h2>Criticidade e modo sombra</h2>
+<p>Cada ocorrência recebe uma <strong>nota</strong> e, por ela, uma classe: Crítica, Alta, Média ou Baixa. Enquanto uma regra está em <strong>modo sombra</strong> (precisão ainda não validada com a Folha), o que seria Crítica ou Alta aparece como Média, e a ficha mostra a classe pela nota. A promoção da regra a produção é sempre uma decisão humana.</p>
+<h2>Arquivos gerados por competência</h2>
+<div class="t"><table><thead><tr><th>Arquivo</th><th>Conteúdo</th></tr></thead><tbody><tr><td>relatorio_AAAA-MM.html e .md</td><td>O relatório completo. O HTML abre com duplo clique, sem depender de nada externo</td></tr><tr><td>matriz_AAAA-MM.csv, ocorrencias_AAAA-MM.csv</td><td>Para planilha: ponto e vírgula, decimal com vírgula</td></tr><tr><td>fichas/ocorrencia_&lt;id&gt;.html e .json</td><td>A ficha de cada ocorrência: as 50 de maior nota e todas as Críticas e Altas</td></tr></tbody></table></div>
+<p>Na competência, cada ocorrência conta uma vez e só com o que contribuiu naquele mês.</p>
+<h2>Como ler uma ficha</h2>
+<p>A ficha tem oito partes:</p>
+<ul><li><strong>1. Identificação:</strong> código (chave), regra e versão, competências, órgão, matrícula ou chave técnica da pessoa, trilhas e modo.</li><li><strong>2. Divergência:</strong> o <strong>encontrado</strong> (descrição do achado) ao lado do <strong>esperado</strong> (campo esperado do catálogo).</li><li><strong>3. Evidência:</strong> as linhas de origem (competência, órgão, matrícula, componentes e valores, sem nome), mais blocos como o grupo comparável (estatísticas do grupo), o histórico do vínculo, a regra sobreposta (outra regra que apontou o mesmo fato e entrou só como evidência) e a limitação (por exemplo, homônimos na chave da pessoa).</li><li><strong>4. Memória de cálculo:</strong> uma linha por competência, com os números usados e o limite aplicado, para refazer a conta à mão.</li><li><strong>5. Impacto:</strong> valor potencial e valor envolvido por competência, o total e o valor mensal atual.</li><li><strong>6. Criticidade:</strong> a classe e a nota, com cada fator e seus pontos; se foi rebaixada por estar em sombra; se foi limitada pelo teto da regra.</li><li><strong>7. Tratamento:</strong> solução recomendada, responsável e prazos.</li><li><strong>8. Histórico e resultado:</strong> os eventos (gerada, atualizada, decisões, manifestação), o status, o valor validado e o decisor.</li></ul>
+<h2>Cuidados</h2>
+<ul><li>Uma ocorrência é um indício a verificar, não uma conclusão. Nada aqui autoriza suspensão, desconto ou cobrança sem análise, notificação do servidor e prazo de manifestação.</li><li>Os relatórios não têm nome, mas têm matrícula e valores: guarde-os em local com acesso controlado.</li></ul>
+</body></html>
