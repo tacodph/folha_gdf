@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A ficha da ocorrência: o que é e como ler</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:24px auto;max-width:1200px;padding:0 16px;color:#1d2733;background:#fff;line-height:1.45}
+h1{font-size:1.6em;border-bottom:3px solid #1f4e79;padding-bottom:6px} h2{color:#1f4e79;margin-top:1.8em} h3{color:#33475b}
+.t{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:.9em;margin:8px 0 16px}
+th,td{border:1px solid #d0d7de;padding:5px 8px;vertical-align:top;text-align:left} th{background:#eef3f8}
+td.n,th.n{text-align:right;white-space:nowrap} tr:nth-child(even) td{background:#f8fafc}
+a{color:#1f4e79} summary{cursor:pointer;font-weight:600;margin:8px 0}
+p{margin:.5em 0} @media print{body{margin:0} h2{page-break-after:avoid}}
+</style></head><body><h1>A ficha da ocorrência: o que é e como ler</h1>
+<p>Planejamento técnico sujeito à validação humana. Nenhuma ocorrência é conclusão, nem autoriza suspensão, desconto ou cobrança sem análise, notificação do servidor e prazo de manifestação.</p>
+<h2>O que é</h2>
+<p>A ficha é o dossiê de <strong>uma</strong> ocorrência da varredura: um ponto em que a folha diverge do esperado. Ela reúne, em uma página, o que foi encontrado, o que era esperado, a evidência, a conta, o impacto financeiro, a gravidade, quem deve agir e o que já foi decidido. Foi pensada para que quem recebe a ocorrência possa conferir tudo sem consultar o sistema. Não traz nome de servidor.</p>
+<h2>Quais fichas são geradas</h2>
+<p>As 50 ocorrências de maior nota e todas as Críticas e Altas, em dois formatos: `ocorrencia_&lt;id&gt;.html` para ler e `ocorrencia_&lt;id&gt;.json` para outros sistemas. O número do arquivo é o da ocorrência, o mesmo das tabelas dos relatórios. Na competência, cada ocorrência conta uma vez e só com o que contribuiu naquele mês.</p>
+<h2>As oito partes</h2>
+<div class="t"><table><thead><tr><th>Parte</th><th>O que mostra</th><th>Para que serve</th></tr></thead><tbody><tr><td>1. Identificação</td><td>Código (chave), regra e versão, competências, órgão, matrícula ou chave técnica da pessoa, trilhas e modo da regra</td><td>Saber exatamente de que fato se trata e qual versão da regra o encontrou</td></tr><tr><td>2. Divergência</td><td>O encontrado (descrição do achado) ao lado do esperado (campo esperado do catálogo)</td><td>Entender em uma frase o que está diferente</td></tr><tr><td>3. Evidência</td><td>Linhas de origem (competência, órgão, matrícula, componentes e valores, sem nome) e blocos extras: grupo comparável, histórico do vínculo, regra sobreposta, limitação</td><td>Provar o achado com os próprios dados da folha</td></tr><tr><td>4. Memória de cálculo</td><td>Uma linha por competência, no formato [AAAA-MM], com os números e o limite aplicado</td><td>Refazer a conta à mão</td></tr><tr><td>5. Impacto</td><td>Valor potencial e valor envolvido por competência, total e valor mensal atual</td><td>Dimensionar quanto custa</td></tr><tr><td>6. Criticidade</td><td>Classe e nota, com cada fator e seus pontos; se foi rebaixada por estar em sombra; se foi limitada pelo teto da regra</td><td>Priorizar e entender por que a ocorrência tem essa gravidade</td></tr><tr><td>7. Tratamento</td><td>Solução recomendada, responsável e prazos de triagem e decisão</td><td>Saber quem faz o quê e até quando</td></tr><tr><td>8. Histórico e resultado</td><td>Eventos (gerada, atualizada, decisões, manifestação), status, valor validado e decisor</td><td>Acompanhar o que já foi feito</td></tr></tbody></table></div>
+<h2>Pontos de atenção</h2>
+<ul><li><strong>Valor potencial</strong> é o que a regra calcula como possivelmente indevido. <strong>Valor envolvido</strong> é o montante do desvio sinalizado e não é indevido por si. Os dois nunca se somam.</li><li>Em <strong>modo sombra</strong>, o que seria Crítica ou Alta aparece como Média. A ficha mostra a classe pela nota (<code>classe_pela_nota</code>) para não esconder a gravidade.</li><li>O bloco <strong>limitação</strong> avisa quando a evidência tem uma fragilidade conhecida, por exemplo homônimos na chave da pessoa.</li><li>A ocorrência <strong>superada</strong> (a regra não encontrou mais o fato) não entra nos relatórios.</li><li>A ficha é um indício a verificar, não uma conclusão. Nada nela autoriza suspensão, desconto ou cobrança sem análise, notificação do servidor e prazo de manifestação.</li></ul>
+<p><a href="../../como_ler_o_relatorio.html">Como ler o relatório</a></p>
+</body></html>
