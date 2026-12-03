@@ -14,6 +14,7 @@ import csv
 import html
 import io
 import json
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -65,9 +66,15 @@ class Doc:
     def tabela(self, cab: list[str], linhas: list[list], direita: set[int] = frozenset()):
         self.blocos.append(("t", cab, [[("" if x is None else str(x)) for x in l] for l in linhas], set(direita)))
 
+    def bruto(self, trecho_html: str):
+        """HTML já escapado por quem chama (ex.: links do índice). Não sai no Markdown."""
+        self.blocos.append(("r", trecho_html))
+
     def md(self) -> str:
         out = [f"# {self.titulo}", ""]
         for b in self.blocos:
+            if b[0] == "r":
+                continue
             if b[0] == "h":
                 out += ["#" * b[1] + " " + b[2], ""]
             elif b[0] == "p":
@@ -91,6 +98,8 @@ class Doc:
                 corpo.append(f"<h{b[1]}>{inline(b[2])}</h{b[1]}>")
             elif b[0] == "p":
                 corpo.append(f"<p>{inline(b[1])}</p>")
+            elif b[0] == "r":
+                corpo.append(b[1])
             else:
                 _, cab, linhas, dir_ = b
                 th = "".join(f'<th{" class=n" if i in dir_ else ""}>{html.escape(c)}</th>' for i, c in enumerate(cab))
@@ -99,6 +108,7 @@ class Doc:
                 corpo.append(f'<div class="t"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
         return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>{html.escape(self.titulo)}</title>
 <style>
 body{{font-family:Segoe UI,Arial,sans-serif;margin:24px auto;max-width:1200px;padding:0 16px;color:#1d2733;background:#fff;line-height:1.45}}
@@ -106,6 +116,7 @@ h1{{font-size:1.6em;border-bottom:3px solid #1f4e79;padding-bottom:6px}} h2{{col
 .t{{overflow-x:auto}} table{{border-collapse:collapse;width:100%;font-size:.9em;margin:8px 0 16px}}
 th,td{{border:1px solid #d0d7de;padding:5px 8px;vertical-align:top;text-align:left}} th{{background:#eef3f8}}
 td.n,th.n{{text-align:right;white-space:nowrap}} tr:nth-child(even) td{{background:#f8fafc}}
+a{{color:#1f4e79}} summary{{cursor:pointer;font-weight:600;margin:8px 0}}
 p{{margin:.5em 0}} @media print{{body{{margin:0}} h2{{page-break-after:avoid}}}}
 </style></head><body><h1>{html.escape(self.titulo)}</h1>
 {chr(10).join(corpo)}
@@ -455,3 +466,58 @@ def gerar(c: Leitura, comp: str, orgao: str | None = None, formatos=("md", "csv"
         if "html" in formatos:
             grava(f"{base}.html", documento_ficha(f, nome).html())
     return feitos
+
+
+# ------------------------------------------------------------------ índice para publicação
+
+def _a(href: str, texto: str) -> str:
+    return f'<a href="{html.escape(href)}">{html.escape(texto)}</a>'
+
+
+def indice(pasta: Path = PASTA) -> Path:
+    """Grava `pasta/index.html` com links para os relatórios, CSVs e fichas já gerados (só lê arquivos, não o banco).
+
+    Arquivos identificados (`_identificado`, `fichas_identificadas/`) ficam de fora: têm nomes e não são publicados.
+    """
+    doc = Doc("Varredura da folha: relatórios")
+    doc.p("Relatórios pseudonimizados (sem nome de servidor). " + AVISO)
+    comps = sorted((d for d in pasta.iterdir() if d.is_dir() and re.fullmatch(r"\d{4}-\d{2}", d.name)), reverse=True)
+    if not comps:
+        doc.p("Nenhum relatório gerado ainda.")
+    for d in comps:
+        fichas = []
+        for j in sorted((d / "fichas").glob("ocorrencia_*.json")):
+            f = json.loads(j.read_text(encoding="utf-8"))
+            fichas.append((f, j.with_suffix(".html")))
+        nome_orgao = {f["identificacao"]["cod_orgao"]: f["identificacao"]["orgao"] for f, _ in fichas if f["identificacao"].get("orgao")}
+        linhas = []
+        for h in sorted(d.glob("relatorio_*.html")):
+            m = re.fullmatch(r"relatorio_(\d{4}-\d{2})(?:_orgao_(\w+))?\.html", h.name)
+            if not m:  # _identificado e outros fora do padrão
+                continue
+            org = m.group(2)
+            sufixo = h.name[len("relatorio_"):-len(".html")]
+            abrang = f"Órgão {org}" + (f" — {nome_orgao[org]}" if org in nome_orgao else "") if org else "Todo o governo"
+            arqs = [(f"{d.name}/{h.name}", "HTML")] + [(f"{d.name}/{n}", r) for n, r in
+                    ((f"relatorio_{sufixo}.md", "Markdown"), (f"matriz_{sufixo}.csv", "Matriz (CSV)"),
+                     (f"ocorrencias_{sufixo}.csv", "Ocorrências (CSV)")) if (d / n).exists()]
+            linhas.append((org is not None, org or "", f"<tr><td>{html.escape(abrang)}</td><td>{' · '.join(_a(u, r) for u, r in arqs)}</td></tr>"))
+        doc.h(2, f"Competência {d.name}")
+        doc.bruto('<div class="t"><table><thead><tr><th>Relatório</th><th>Arquivos</th></tr></thead><tbody>'
+                  + ("".join(l for *_, l in sorted(linhas)) or '<tr><td colspan="2">nenhum</td></tr>') + "</tbody></table></div>")
+        if fichas:
+            fichas.sort(key=lambda x: (-(x[0]["criticidade"].get("pontuacao") or 0), x[0]["identificacao"]["id"]))
+            trs = "".join(
+                f'<tr><td>{_a(f"{d.name}/fichas/{h.name}", "#" + str(f["identificacao"]["id"])) if h.exists() else f["identificacao"]["id"]}</td>'
+                f'<td>{html.escape(f["identificacao"]["regra"])}</td><td>{html.escape(f["identificacao"].get("cod_orgao") or "—")}</td>'
+                f'<td>{html.escape(f["identificacao"].get("matricula") or "—")}</td>'
+                f'<td class=n>{f["criticidade"].get("pontuacao") or 0:.1f}</td><td>{html.escape(f["divergencia"]["encontrado"])}</td></tr>'
+                for f, h in fichas)
+            doc.bruto(f"<details><summary>Fichas de ocorrência ({num(len(fichas))}), da maior nota para a menor</summary>"
+                      '<div class="t"><table><thead><tr><th>#</th><th>Regra</th><th>Órgão</th><th>Matrícula</th><th class=n>Nota</th>'
+                      f"<th>Divergência</th></tr></thead><tbody>{trs}</tbody></table></div></details>")
+    doc.p(f"Índice gerado em {datetime.now():%d/%m/%Y %H:%M} por python main.py varredura indice.")
+    saida = pasta / "index.html"
+    pasta.mkdir(parents=True, exist_ok=True)
+    saida.write_text(doc.html(), encoding="utf-8", newline="")
+    return saida

@@ -108,3 +108,19 @@ def test_rotas(pg_carregado, monkeypatch):
     assert c.headers["content-type"].startswith("text/csv") and c.text.startswith("﻿regra;nome")
     assert cli.get("/varredura/resumo", params={"competencia": "2026-13"}).status_code == 422
     assert not any(NOME_FIXTURE in r.text for r in (h, c, cli.get(f"/varredura/ocorrencias/{item['id']}")))
+
+
+def test_indice_lista_relatorios_e_omite_identificados(tmp_path):
+    d = tmp_path / "2026-09"
+    (d / "fichas").mkdir(parents=True)
+    for n in ("relatorio_2026-09.html", "relatorio_2026-09.md", "matriz_2026-09.csv", "relatorio_2026-09_orgao_0100990.html",
+              "relatorio_2026-09_identificado.html", "fichas/ocorrencia_7.html"):
+        (d / n).write_text("x", encoding="utf-8")
+    (d / "fichas" / "ocorrencia_7.json").write_text(json.dumps({
+        "identificacao": {"id": 7, "regra": "B-01", "cod_orgao": "0100990", "orgao": "ORGAO <X>", "matricula": "123"},
+        "criticidade": {"pontuacao": 56.0}, "divergencia": {"encontrado": "acima do teto"}}), encoding="utf-8")
+    t = rel.indice(tmp_path).read_text(encoding="utf-8")
+    assert 'href="2026-09/relatorio_2026-09.html"' in t and 'href="2026-09/relatorio_2026-09.md"' in t
+    assert 'href="2026-09/matriz_2026-09.csv"' in t and 'href="2026-09/relatorio_2026-09_orgao_0100990.html"' in t
+    assert "Órgão 0100990 — ORGAO &lt;X&gt;" in t and 'href="2026-09/fichas/ocorrencia_7.html"' in t
+    assert "identificado" not in t and 'name="robots" content="noindex' in t

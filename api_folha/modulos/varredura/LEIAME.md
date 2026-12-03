@@ -23,6 +23,7 @@ python main.py varredura executar --desde 2026-01 --ate 2026-09 [--regra B-01,B-
 python main.py varredura estado                     # execuções e ocorrências por regra e status
 python main.py varredura relatorio --competencia 2026-09 [--orgao COD] [--formato md,csv,html] [--saida pasta] [--fichas 50]
 python main.py varredura relatorio --competencia 2026-09 --orgao COD --identificar --ator NOME --motivo "..."
+python main.py varredura indice                     # dados/relatorios/index.html com links (o relatorio já o atualiza)
 python main.py varredura vencidas [--orgao COD] [--regra B-01]          # prazos de triagem, decisão ou manifestação vencidos
 python main.py varredura calibrar                   # decisões, precisão e se a regra está apta a promover
 python main.py varredura promover B-01 [--ator X --motivo "..."]        # pede o código digitado
@@ -31,6 +32,8 @@ python main.py varredura amostra --regra B-01 --n 30 [--semente 7]      # descar
 python main.py varredura teto-observado --competencia 2026-09           # valores frequentes de bruto − redutor
 python main.py varredura documentar [--verificar]   # regera as tabelas deste LEIAME a partir do catalogo.toml
 ```
+
+Para publicar os relatórios num servidor estático (ex.: Hostinger), envie o conteúdo de `dados/relatorios/` (com o `index.html`) para uma pasta do site **protegida por senha** no painel. Os relatórios não têm nome, mas têm matrícula e valores. As páginas levam `noindex`, para buscadores não as listarem. O índice nunca lista arquivos `_identificado` nem `fichas_identificadas/`; não envie esses arquivos.
 
 Rodar só algumas regras (`--regra`) é útil para testar, mas a sobreposição só compara regras da mesma execução: para os números oficiais, rode todas juntas.
 

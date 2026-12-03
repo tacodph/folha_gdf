@@ -216,6 +216,18 @@ def relatorio(cfg: Config, argv: list[str]) -> int:
     fichas = sum("fichas" in f.parent.name for f in arquivos)
     print(f"{len(arquivos)} arquivo(s) em {pasta}: " + ", ".join(f.name for f in arquivos if "fichas" not in f.parent.name)
           + (f" e {fichas} de fichas" if fichas else ""))
+    if not a.saida:
+        print(f"Índice atualizado: {rel.indice()}")
+    return 0
+
+
+def indice(cfg: Config, argv: list[str]) -> int:
+    p = argparse.ArgumentParser(prog="varredura indice", description="Gera dados/relatorios/index.html com links para os relatórios já gerados (para publicar a pasta).")
+    p.add_argument("--pasta", help="pasta dos relatórios (padrão: dados/relatorios/)")
+    a = p.parse_args(argv)
+    from pathlib import Path
+    from . import relatorio as rel
+    print(f"Índice gerado: {rel.indice(Path(a.pasta)) if a.pasta else rel.indice()}")
     return 0
 
 
@@ -259,4 +271,4 @@ def _brl(v: float) -> str:
 
 
 COMANDOS = {"criar": criar, "regras": regras, "estado": estado, "executar": executar, "teto-observado": teto_observado,
-            "calibrar": calibrar, "promover": promover, "rebaixar": rebaixar, "amostra": amostra, "relatorio": relatorio, "vencidas": vencidas, "documentar": documentar}
+            "calibrar": calibrar, "promover": promover, "rebaixar": rebaixar, "amostra": amostra, "relatorio": relatorio, "indice": indice, "vencidas": vencidas, "documentar": documentar}
