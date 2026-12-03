@@ -1,0 +1,185 @@
+{
+  "identificacao": {
+    "id": 869,
+    "chave": "B-01|0731502|473146",
+    "regra": "B-01",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-08",
+    "competencia_final": "2026-09",
+    "cod_orgao": "0731502",
+    "orgao": "CAESB - COMPANHIA DE SANEAMENTO AMBIENTAL DO DISTRITO FEDERAL",
+    "matricula": "473146",
+    "chave_pessoa": "880bb638043921e3",
+    "trilhas": [
+      "AUD-011",
+      "AUD-017"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Remuneração acima do teto após o redutor"
+  },
+  "divergencia": {
+    "encontrado": "Remuneração após o redutor R$ 69.308,05 acima do teto R$ 46.366,19 (excedente R$ 22.941,86)",
+    "esperado": "Base (bruto sem os componentes fora do teto, menos o redutor) até o teto vigente da categoria",
+    "regra": "Bruto menos redutor acima do teto vigente da categoria"
+  },
+  "evidencia": [
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 71515.09,
+      "cargo": "ECONOMISTA",
+      "funcao": "FG-01-C    - Superintendente",
+      "liquido": 50279.93,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 69308.05,
+      "cod_orgao": "0731502",
+      "excedente": 22941.86,
+      "matricula": "473146",
+      "competencia": "2026-08",
+      "componentes": {
+        "irrf": 17344.01,
+        "beneficios": 2207.04,
+        "seg_social": 988.07,
+        "valor_funcao": 15472.63,
+        "remuneracao_basica": 53835.42,
+        "outros_descontos_obrigatorios": 2903.08
+      },
+      "chave_pessoa": "880bb638043921e3"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 71515.09,
+      "cargo": "ECONOMISTA",
+      "funcao": "FG-01-C    - Superintendente",
+      "liquido": 50279.93,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 69308.05,
+      "cod_orgao": "0731502",
+      "excedente": 22941.86,
+      "matricula": "473146",
+      "competencia": "2026-09",
+      "componentes": {
+        "irrf": 17344.01,
+        "beneficios": 2207.04,
+        "seg_social": 988.07,
+        "valor_funcao": 15472.63,
+        "remuneracao_basica": 53835.42,
+        "outros_descontos_obrigatorios": 2903.08
+      },
+      "chave_pessoa": "880bb638043921e3"
+    }
+  ],
+  "memoria_calculo": "[2026-08] base = bruto 71515.09 - redutor 0.00 - fora do teto 2207.04 (beneficios, verbas_eventuais, licenca_premio) = 69308.05; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 69308.05 - 46366.19 = R$ 22941.86\n[2026-09] base = bruto 71515.09 - redutor 0.00 - fora do teto 2207.04 (beneficios, verbas_eventuais, licenca_premio) = 69308.05; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 69308.05 - 46366.19 = R$ 22941.86",
+  "impacto": {
+    "valor_mensal": 22941.86,
+    "meses": 2,
+    "valor_potencial": 45883.72,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-08": {
+        "valor_potencial": 22941.86,
+        "valor_envolvido": 0.0
+      },
+      "2026-09": {
+        "valor_potencial": 22941.86,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 56.0,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 56.0,
+      "fatores": {
+        "base": {
+          "pontos": 22.5,
+          "prioridade": 9
+        },
+        "meses": {
+          "meses": 2,
+          "pontos": 6.0,
+          "contados": 2
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 20.0,
+          "pontos_faixa": 20.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 22941.86
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 0.0,
+          "regras": []
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "alta",
+      "rebaixada_por_sombra": true
+    }
+  },
+  "tratamento": {
+    "solucao": "Reaplicar o redutor, reclassificar componentes, recalcular competências",
+    "responsavel": "Folha / Central de Teto",
+    "prazo_triagem": "2026-12-11 20:32:36.807588-03:00",
+    "prazo_decisao": "2027-01-08 20:32:36.807588-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 20:32:36.807470-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 12,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-29 00:06:54.088694-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 18,
+        "competencias": [
+          "2026-08"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}

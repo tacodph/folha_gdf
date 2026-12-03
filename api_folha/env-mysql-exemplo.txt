@@ -1,0 +1,10 @@
+# Configuração da carga no MySQL (carga_mysql.py). No servidor, copie para .env e preencha:
+#   cp env-mysql-exemplo.txt .env && nano .env && chmod 600 .env
+# Usuário, banco e senha estão em hPanel > Bancos de dados MySQL (na Hostinger começam com u<número>_).
+FOLHA_MYSQL_HOST=localhost
+FOLHA_MYSQL_USUARIO=
+FOLHA_MYSQL_BANCO=
+FOLHA_MYSQL_SENHA=
+
+# Primeira competência que o "run" mantém carregada (AAAA-MM). Cada mês ocupa cerca de 150 MB no banco.
+FOLHA_CARGA_DESDE=2026-01

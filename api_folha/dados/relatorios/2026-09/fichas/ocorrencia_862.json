@@ -1,0 +1,455 @@
+{
+  "identificacao": {
+    "id": 862,
+    "chave": "B-01|0731502|394327",
+    "regra": "B-01",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-01",
+    "competencia_final": "2026-09",
+    "cod_orgao": "0731502",
+    "orgao": "CAESB - COMPANHIA DE SANEAMENTO AMBIENTAL DO DISTRITO FEDERAL",
+    "matricula": "394327",
+    "chave_pessoa": "3c61d0828619afa8",
+    "trilhas": [
+      "AUD-011",
+      "AUD-017"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Remuneração acima do teto após o redutor"
+  },
+  "divergencia": {
+    "encontrado": "Remuneração após o redutor R$ 68.441,20 acima do teto R$ 46.366,19 (excedente R$ 22.075,01)",
+    "esperado": "Base (bruto sem os componentes fora do teto, menos o redutor) até o teto vigente da categoria",
+    "regra": "Bruto menos redutor acima do teto vigente da categoria"
+  },
+  "evidencia": [
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 70561.2,
+      "cargo": "DIRETOR GERAL DE EMPRESA E ORGANIZACAO",
+      "funcao": "- PRESIDENTE",
+      "liquido": 45618.09,
+      "situacao": "COMISSIONADO",
+      "base_teto": 68441.2,
+      "cod_orgao": "0731502",
+      "excedente": 22075.01,
+      "matricula": "394327",
+      "competencia": "2026-01",
+      "componentes": {
+        "irrf": 16087.77,
+        "beneficios": 2120.0,
+        "seg_social": 932.31,
+        "pagamentos_a_maior": 2198.4,
+        "remuneracao_basica": 57034.33,
+        "comissao_conselheiro": 11406.87,
+        "outros_descontos_obrigatorios": 5724.63
+      },
+      "chave_pessoa": "3c61d0828619afa8"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 100397.41,
+      "cargo": "DIRETOR GERAL DE EMPRESA E ORGANIZACAO",
+      "funcao": "- PRESIDENTE",
+      "liquido": 69810.48,
+      "situacao": "COMISSIONADO",
+      "base_teto": 96958.37,
+      "cod_orgao": "0731502",
+      "excedente": 50592.18,
+      "matricula": "394327",
+      "competencia": "2026-02",
+      "componentes": {
+        "irrf": 23929.99,
+        "beneficios": 2120.0,
+        "seg_social": 932.31,
+        "verbas_eventuais": 1319.04,
+        "remuneracao_basica": 85551.5,
+        "comissao_conselheiro": 11406.87,
+        "outros_descontos_obrigatorios": 5724.63
+      },
+      "chave_pessoa": "3c61d0828619afa8"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 70561.2,
+      "cargo": "DIRETOR GERAL DE EMPRESA E ORGANIZACAO",
+      "funcao": "- PRESIDENTE",
+      "liquido": 47816.49,
+      "situacao": "COMISSIONADO",
+      "base_teto": 68441.2,
+      "cod_orgao": "0731502",
+      "excedente": 22075.01,
+      "matricula": "394327",
+      "competencia": "2026-03",
+      "componentes": {
+        "irrf": 16087.77,
+        "beneficios": 2120.0,
+        "seg_social": 932.31,
+        "remuneracao_basica": 57034.33,
+        "comissao_conselheiro": 11406.87,
+        "outros_descontos_obrigatorios": 5724.63
+      },
+      "chave_pessoa": "3c61d0828619afa8"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 109869.83,
+      "cargo": "DIRETOR GERAL DE EMPRESA E ORGANIZACAO",
+      "funcao": "- PRESIDENTE",
+      "liquido": 76315.25,
+      "situacao": "COMISSIONADO",
+      "base_teto": 107749.83,
+      "cod_orgao": "0731502",
+      "excedente": 61383.64,
+      "matricula": "394327",
+      "competencia": "2026-04",
+      "componentes": {
+        "irrf": 26897.64,
+        "beneficios": 2120.0,
+        "seg_social": 932.31,
+        "remuneracao_basica": 96342.96,
+        "comissao_conselheiro": 11406.87,
+        "outros_descontos_obrigatorios": 5724.63
+      },
+      "chave_pessoa": "3c61d0828619afa8"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 72006.84,
+      "cargo": "DIRETOR GERAL DE EMPRESA E ORGANIZACAO",
+      "funcao": "- PRESIDENTE",
+      "liquido": 49260.86,
+      "situacao": "COMISSIONADO",
+      "base_teto": 68441.2,
+      "cod_orgao": "0731502",
+      "excedente": 22075.01,
+      "matricula": "394327",
+      "competencia": "2026-05",
+      "componentes": {
+        "irrf": 16087.77,
+        "beneficios": 2246.6,
+        "seg_social": 932.31,
+        "verbas_eventuais": 1319.04,
+        "remuneracao_basica": 57034.33,
+        "comissao_conselheiro": 11406.87,
+        "outros_descontos_obrigatorios": 5725.9
+      },
+      "chave_pessoa": "3c61d0828619afa8"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 99165.41,
+      "cargo": "DIRETOR GERAL DE EMPRESA E ORGANIZACAO",
+      "funcao": "- PRESIDENTE",
+      "liquido": 68577.61,
+      "situacao": "COMISSIONADO",
+      "base_teto": 96958.37,
+      "cod_orgao": "0731502",
+      "excedente": 50592.18,
+      "matricula": "394327",
+      "competencia": "2026-06",
+      "componentes": {
+        "irrf": 23929.99,
+        "beneficios": 2207.04,
+        "seg_social": 932.31,
+        "remuneracao_basica": 85551.5,
+        "comissao_conselheiro": 11406.87,
+        "outros_descontos_obrigatorios": 5725.5
+      },
+      "chave_pessoa": "3c61d0828619afa8"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 70648.24,
+      "cargo": "DIRETOR GERAL DE EMPRESA E ORGANIZACAO",
+      "funcao": "- PRESIDENTE",
+      "liquido": 46455.42,
+      "situacao": "COMISSIONADO",
+      "base_teto": 68441.2,
+      "cod_orgao": "0731502",
+      "excedente": 22075.01,
+      "matricula": "394327",
+      "competencia": "2026-07",
+      "componentes": {
+        "irrf": 15538.81,
+        "beneficios": 2207.04,
+        "seg_social": 932.31,
+        "remuneracao_basica": 57034.33,
+        "comissao_conselheiro": 11406.87,
+        "outros_descontos_obrigatorios": 7721.7
+      },
+      "chave_pessoa": "3c61d0828619afa8"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 70648.24,
+      "cargo": "DIRETOR GERAL DE EMPRESA E ORGANIZACAO",
+      "funcao": "- PRESIDENTE",
+      "liquido": 46455.42,
+      "situacao": "COMISSIONADO",
+      "base_teto": 68441.2,
+      "cod_orgao": "0731502",
+      "excedente": 22075.01,
+      "matricula": "394327",
+      "competencia": "2026-08",
+      "componentes": {
+        "irrf": 15538.81,
+        "beneficios": 2207.04,
+        "seg_social": 932.31,
+        "remuneracao_basica": 57034.33,
+        "comissao_conselheiro": 11406.87,
+        "outros_descontos_obrigatorios": 7721.7
+      },
+      "chave_pessoa": "3c61d0828619afa8"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 70648.24,
+      "cargo": "DIRETOR GERAL DE EMPRESA E ORGANIZACAO",
+      "funcao": "- PRESIDENTE",
+      "liquido": 46455.42,
+      "situacao": "COMISSIONADO",
+      "base_teto": 68441.2,
+      "cod_orgao": "0731502",
+      "excedente": 22075.01,
+      "matricula": "394327",
+      "competencia": "2026-09",
+      "componentes": {
+        "irrf": 15538.81,
+        "beneficios": 2207.04,
+        "seg_social": 932.31,
+        "remuneracao_basica": 57034.33,
+        "comissao_conselheiro": 11406.87,
+        "outros_descontos_obrigatorios": 7721.7
+      },
+      "chave_pessoa": "3c61d0828619afa8"
+    }
+  ],
+  "memoria_calculo": "[2026-01] base = bruto 70561.20 - redutor 0.00 - fora do teto 2120.00 (beneficios, verbas_eventuais, licenca_premio) = 68441.20; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68441.20 - 46366.19 = R$ 22075.01\n[2026-02] base = bruto 100397.41 - redutor 0.00 - fora do teto 3439.04 (beneficios, verbas_eventuais, licenca_premio) = 96958.37; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 96958.37 - 46366.19 = R$ 50592.18\n[2026-03] base = bruto 70561.20 - redutor 0.00 - fora do teto 2120.00 (beneficios, verbas_eventuais, licenca_premio) = 68441.20; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68441.20 - 46366.19 = R$ 22075.01\n[2026-04] base = bruto 109869.83 - redutor 0.00 - fora do teto 2120.00 (beneficios, verbas_eventuais, licenca_premio) = 107749.83; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 107749.83 - 46366.19 = R$ 61383.64\n[2026-05] base = bruto 72006.84 - redutor 0.00 - fora do teto 3565.64 (beneficios, verbas_eventuais, licenca_premio) = 68441.20; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68441.20 - 46366.19 = R$ 22075.01\n[2026-06] base = bruto 99165.41 - redutor 0.00 - fora do teto 2207.04 (beneficios, verbas_eventuais, licenca_premio) = 96958.37; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 96958.37 - 46366.19 = R$ 50592.18\n[2026-07] base = bruto 70648.24 - redutor 0.00 - fora do teto 2207.04 (beneficios, verbas_eventuais, licenca_premio) = 68441.20; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68441.20 - 46366.19 = R$ 22075.01\n[2026-08] base = bruto 70648.24 - redutor 0.00 - fora do teto 2207.04 (beneficios, verbas_eventuais, licenca_premio) = 68441.20; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68441.20 - 46366.19 = R$ 22075.01\n[2026-09] base = bruto 70648.24 - redutor 0.00 - fora do teto 2207.04 (beneficios, verbas_eventuais, licenca_premio) = 68441.20; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68441.20 - 46366.19 = R$ 22075.01",
+  "impacto": {
+    "valor_mensal": 22075.01,
+    "meses": 9,
+    "valor_potencial": 295018.06,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-01": {
+        "valor_potencial": 22075.01,
+        "valor_envolvido": 0.0
+      },
+      "2026-02": {
+        "valor_potencial": 50592.18,
+        "valor_envolvido": 0.0
+      },
+      "2026-03": {
+        "valor_potencial": 22075.01,
+        "valor_envolvido": 0.0
+      },
+      "2026-04": {
+        "valor_potencial": 61383.64,
+        "valor_envolvido": 0.0
+      },
+      "2026-05": {
+        "valor_potencial": 22075.01,
+        "valor_envolvido": 0.0
+      },
+      "2026-06": {
+        "valor_potencial": 50592.18,
+        "valor_envolvido": 0.0
+      },
+      "2026-07": {
+        "valor_potencial": 22075.01,
+        "valor_envolvido": 0.0
+      },
+      "2026-08": {
+        "valor_potencial": 22075.01,
+        "valor_envolvido": 0.0
+      },
+      "2026-09": {
+        "valor_potencial": 22075.01,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 68.0,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 68.0,
+      "fatores": {
+        "base": {
+          "pontos": 22.5,
+          "prioridade": 9
+        },
+        "meses": {
+          "meses": 9,
+          "pontos": 18.0,
+          "contados": 6
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 20.0,
+          "pontos_faixa": 20.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 32779.78
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 0.0,
+          "regras": []
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "alta",
+      "rebaixada_por_sombra": true
+    }
+  },
+  "tratamento": {
+    "solucao": "Reaplicar o redutor, reclassificar componentes, recalcular competências",
+    "responsavel": "Folha / Central de Teto",
+    "prazo_triagem": "2026-12-11 20:32:36.807470-03:00",
+    "prazo_decisao": "2027-01-08 20:32:36.807470-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 20:32:36.807470-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 12,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-29 00:06:54.088694-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 18,
+        "competencias": [
+          "2026-08"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "quando": "2026-11-29 00:31:54.293620-03:00",
+      "ator": "motor",
+      "acao": "repontuada",
+      "detalhe": {
+        "de": {
+          "modo": "sombra",
+          "pontuacao": 56.0,
+          "criticidade": "media"
+        },
+        "para": {
+          "modo": "sombra",
+          "pontuacao": 56.0,
+          "criticidade": "media"
+        },
+        "execucao_id": 21,
+        "prazo_triagem": [
+          "2026-12-11 20:32:36.807588-03:00",
+          "2026-12-11 20:32:36.807470-03:00"
+        ]
+      }
+    },
+    {
+      "quando": "2026-11-29 00:42:33.220863-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 26,
+        "competencias": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}

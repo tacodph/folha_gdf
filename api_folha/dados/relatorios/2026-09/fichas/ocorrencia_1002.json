@@ -1,0 +1,219 @@
+{
+  "identificacao": {
+    "id": 1002,
+    "chave": "B-02|116c21367954c32d",
+    "regra": "B-02",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-08",
+    "competencia_final": "2026-09",
+    "cod_orgao": "1499272",
+    "orgao": "POLICIA CIVIL DO DISTRITO FEDERAL - SIAPE",
+    "matricula": "1408396",
+    "chave_pessoa": "116c21367954c32d",
+    "trilhas": [
+      "AUD-014"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Soma dos vínculos acima do teto"
+  },
+  "divergencia": {
+    "encontrado": "2 vínculos somam R$ 69.294,86, acima do teto R$ 46.366,19; 1 vínculo(s) em outro órgão (risco de homônimo)",
+    "esperado": "Soma das bases dos vínculos da pessoa até o teto, quando a soma se aplica",
+    "regra": "Soma dos vínculos da mesma pessoa acima do teto"
+  },
+  "evidencia": [
+    {
+      "teto": 46366.19,
+      "bruto": 35792.76,
+      "cargo": "PERITO MEDICO LEGISTA-CLASSE E",
+      "orgao": "POLICIA CIVIL DO DISTRITO FEDERAL - SIAPE",
+      "funcao": "S/ATIVIDADE FUNCAO",
+      "liquido": 22808.01,
+      "situacao": "APOSENTADO",
+      "base_teto": 35792.76,
+      "categoria": "geral",
+      "cod_orgao": "1499272",
+      "matricula": "1408396",
+      "competencia": "2026-08",
+      "chave_pessoa": "116c21367954c32d",
+      "orgao_diferente": false
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 33502.1,
+      "cargo": "MEDICO - CIRURGIA GERAL",
+      "orgao": "SECRETARIA DE ESTADO DE SAUDE",
+      "funcao": null,
+      "liquido": 22634.51,
+      "situacao": "APOSENTADO",
+      "base_teto": 33502.1,
+      "categoria": "geral",
+      "cod_orgao": "0100552",
+      "matricula": "01234773",
+      "competencia": "2026-08",
+      "chave_pessoa": "116c21367954c32d",
+      "orgao_diferente": true
+    },
+    {
+      "tipo": "limitacao",
+      "texto": "chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.",
+      "orgaos": 2,
+      "vinculos_em_outro_orgao": 1
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 35792.76,
+      "cargo": "PERITO MEDICO LEGISTA-CLASSE E",
+      "orgao": "POLICIA CIVIL DO DISTRITO FEDERAL - SIAPE",
+      "funcao": "S/ATIVIDADE FUNCAO",
+      "liquido": 22808.01,
+      "situacao": "APOSENTADO",
+      "base_teto": 35792.76,
+      "categoria": "geral",
+      "cod_orgao": "1499272",
+      "matricula": "1408396",
+      "competencia": "2026-09",
+      "chave_pessoa": "116c21367954c32d",
+      "orgao_diferente": false
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 33502.1,
+      "cargo": "MEDICO - CIRURGIA GERAL",
+      "orgao": "SECRETARIA DE ESTADO DE SAUDE",
+      "funcao": null,
+      "liquido": 22634.51,
+      "situacao": "APOSENTADO",
+      "base_teto": 33502.1,
+      "categoria": "geral",
+      "cod_orgao": "0100552",
+      "matricula": "01234773",
+      "competencia": "2026-09",
+      "chave_pessoa": "116c21367954c32d",
+      "orgao_diferente": true
+    },
+    {
+      "tipo": "limitacao",
+      "texto": "chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.",
+      "orgaos": 2,
+      "vinculos_em_outro_orgao": 1
+    }
+  ],
+  "memoria_calculo": "[2026-08] soma das bases (bruto - redutor - (beneficios + verbas_eventuais + licenca_premio)) dos 2 vínculos = 69294.86; teto (maior das categorias) = 46366.19; excedente já apontado pelo B-01 nos vínculos = 0.00; excedente = 69294.86 - 46366.19 - 0.00 = R$ 22928.67. chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.\n[2026-09] soma das bases (bruto - redutor - (beneficios + verbas_eventuais + licenca_premio)) dos 2 vínculos = 69294.86; teto (maior das categorias) = 46366.19; excedente já apontado pelo B-01 nos vínculos = 0.00; excedente = 69294.86 - 46366.19 - 0.00 = R$ 22928.67. chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.",
+  "impacto": {
+    "valor_mensal": 22928.67,
+    "meses": 2,
+    "valor_potencial": 45857.34,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-08": {
+        "valor_potencial": 22928.67,
+        "valor_envolvido": 0.0
+      },
+      "2026-09": {
+        "valor_potencial": 22928.67,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 53.5,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 53.5,
+      "fatores": {
+        "base": {
+          "pontos": 20.0,
+          "prioridade": 8
+        },
+        "meses": {
+          "meses": 2,
+          "pontos": 6.0,
+          "contados": 2
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 20.0,
+          "pontos_faixa": 20.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 22928.67
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 0.0,
+          "regras": []
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "media",
+      "rebaixada_por_sombra": false
+    }
+  },
+  "tratamento": {
+    "solucao": "Aplicar o teto sobre a soma, após confirmar que é a mesma pessoa",
+    "responsavel": "Folha / Central de Teto",
+    "prazo_triagem": "2026-12-11 20:32:37.148268-03:00",
+    "prazo_decisao": "2027-01-08 20:32:37.148268-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 20:32:37.148156-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 12,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-28 20:33:15.046118-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 13,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "quando": "2026-11-29 00:06:54.664648-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 18,
+        "competencias": [
+          "2026-08"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "identificacao": {
+    "id": 1091,
+    "chave": "B-02|25ce3cee2be6af66",
+    "regra": "B-02",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-08",
+    "competencia_final": "2026-09",
+    "cod_orgao": "0100870",
+    "orgao": "COMPANHIA DO METROPOLITANO DO DISTRITO FEDERAL - METRO-DF",
+    "matricula": "00002909",
+    "chave_pessoa": "25ce3cee2be6af66",
+    "trilhas": [
+      "AUD-014"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Soma dos vínculos acima do teto"
+  },
+  "divergencia": {
+    "encontrado": "2 vínculos somam R$ 82.528,08, acima do teto R$ 46.366,19; 1 vínculo(s) em outro órgão (risco de homônimo)",
+    "esperado": "Soma das bases dos vínculos da pessoa até o teto, quando a soma se aplica",
+    "regra": "Soma dos vínculos da mesma pessoa acima do teto"
+  },
+  "evidencia": [
+    {
+      "teto": 46366.19,
+      "bruto": 49512.24,
+      "cargo": "AMD - MEDICO DO TRABALHO",
+      "orgao": "COMPANHIA DO METROPOLITANO DO DISTRITO FEDERAL - METRO-DF",
+      "funcao": null,
+      "liquido": 30990.66,
+      "situacao": "ATIVO",
+      "base_teto": 41845.49,
+      "categoria": "geral",
+      "cod_orgao": "0100870",
+      "matricula": "00002909",
+      "competencia": "2026-08",
+      "chave_pessoa": "25ce3cee2be6af66",
+      "orgao_diferente": false
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 26734.1,
+      "cargo": "MEDICO - HEMOTERAPIA",
+      "orgao": "SECRETARIA DE ESTADO DE SAUDE",
+      "funcao": null,
+      "liquido": 18414.66,
+      "situacao": "APOSENTADO",
+      "base_teto": 26734.1,
+      "categoria": "geral",
+      "cod_orgao": "0100552",
+      "matricula": "01365657",
+      "competencia": "2026-08",
+      "chave_pessoa": "25ce3cee2be6af66",
+      "orgao_diferente": true
+    },
+    {
+      "tipo": "limitacao",
+      "texto": "chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.",
+      "orgaos": 2,
+      "vinculos_em_outro_orgao": 1
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 84004.52,
+      "cargo": "AMD - MEDICO DO TRABALHO",
+      "orgao": "COMPANHIA DO METROPOLITANO DO DISTRITO FEDERAL - METRO-DF",
+      "funcao": null,
+      "liquido": 59833.4,
+      "situacao": "ATIVO",
+      "base_teto": 55793.98,
+      "categoria": "geral",
+      "cod_orgao": "0100870",
+      "matricula": "00002909",
+      "competencia": "2026-09",
+      "chave_pessoa": "25ce3cee2be6af66",
+      "orgao_diferente": false
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 26734.1,
+      "cargo": "MEDICO - HEMOTERAPIA",
+      "orgao": "SECRETARIA DE ESTADO DE SAUDE",
+      "funcao": null,
+      "liquido": 18414.66,
+      "situacao": "APOSENTADO",
+      "base_teto": 26734.1,
+      "categoria": "geral",
+      "cod_orgao": "0100552",
+      "matricula": "01365657",
+      "competencia": "2026-09",
+      "chave_pessoa": "25ce3cee2be6af66",
+      "orgao_diferente": true
+    },
+    {
+      "tipo": "limitacao",
+      "texto": "chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.",
+      "orgaos": 2,
+      "vinculos_em_outro_orgao": 1
+    }
+  ],
+  "memoria_calculo": "[2026-08] soma das bases (bruto - redutor - (beneficios + verbas_eventuais + licenca_premio)) dos 2 vínculos = 68579.59; teto (maior das categorias) = 46366.19; excedente já apontado pelo B-01 nos vínculos = 0.00; excedente = 68579.59 - 46366.19 - 0.00 = R$ 22213.40. chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.\n[2026-09] soma das bases (bruto - redutor - (beneficios + verbas_eventuais + licenca_premio)) dos 2 vínculos = 82528.08; teto (maior das categorias) = 46366.19; excedente já apontado pelo B-01 nos vínculos = 9427.79; excedente = 82528.08 - 46366.19 - 9427.79 = R$ 26734.10. chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.",
+  "impacto": {
+    "valor_mensal": 26734.1,
+    "meses": 2,
+    "valor_potencial": 48947.5,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-08": {
+        "valor_potencial": 22213.4,
+        "valor_envolvido": 0.0
+      },
+      "2026-09": {
+        "valor_potencial": 26734.1,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 53.5,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 53.5,
+      "fatores": {
+        "base": {
+          "pontos": 20.0,
+          "prioridade": 8
+        },
+        "meses": {
+          "meses": 2,
+          "pontos": 6.0,
+          "contados": 2
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 20.0,
+          "pontos_faixa": 20.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 24473.75
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 0.0,
+          "regras": []
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "media",
+      "rebaixada_por_sombra": false
+    }
+  },
+  "tratamento": {
+    "solucao": "Aplicar o teto sobre a soma, após confirmar que é a mesma pessoa",
+    "responsavel": "Folha / Central de Teto",
+    "prazo_triagem": "2026-12-11 20:32:37.148268-03:00",
+    "prazo_decisao": "2027-01-08 20:32:37.148268-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 20:32:37.148156-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 12,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-28 20:33:15.046118-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 13,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "quando": "2026-11-29 00:06:54.664648-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 18,
+        "competencias": [
+          "2026-08"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}

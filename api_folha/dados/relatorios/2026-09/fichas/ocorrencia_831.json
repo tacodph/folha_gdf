@@ -1,0 +1,407 @@
+{
+  "identificacao": {
+    "id": 831,
+    "chave": "B-01|0550001|20605",
+    "regra": "B-01",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-01",
+    "competencia_final": "2026-09",
+    "cod_orgao": "0550001",
+    "orgao": "COMPANHIA IMOBILIÁRIA DE BRASÍLIA TERRACAP",
+    "matricula": "20605",
+    "chave_pessoa": "cfb56b61b1592c5b",
+    "trilhas": [
+      "AUD-011",
+      "AUD-017"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Remuneração acima do teto após o redutor"
+  },
+  "divergencia": {
+    "encontrado": "Remuneração após o redutor R$ 68.223,58 acima do teto R$ 46.366,19 (excedente R$ 21.857,39)",
+    "esperado": "Base (bruto sem os componentes fora do teto, menos o redutor) até o teto vigente da categoria",
+    "regra": "Bruto menos redutor acima do teto vigente da categoria"
+  },
+  "evidencia": [
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 68010.44,
+      "cargo": "ADVOGADO",
+      "funcao": "EC 01 - CHEFE DA AUDIT",
+      "liquido": 51742.2,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 68010.44,
+      "cod_orgao": "0550001",
+      "excedente": 21644.25,
+      "matricula": "20605",
+      "competencia": "2026-01",
+      "componentes": {
+        "irrf": 15280.17,
+        "seg_social": 988.07,
+        "valor_funcao": 19362.3,
+        "remuneracao_basica": 48584.85,
+        "outros_recebimentos": 63.29
+      },
+      "chave_pessoa": "cfb56b61b1592c5b"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 73609.41,
+      "cargo": "ADVOGADO",
+      "funcao": "EC 01 - CHEFE DA AUDIT",
+      "liquido": 38211.58,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 67947.15,
+      "cod_orgao": "0550001",
+      "excedente": 21580.96,
+      "matricula": "20605",
+      "competencia": "2026-02",
+      "componentes": {
+        "irrf": 34409.76,
+        "seg_social": 988.07,
+        "valor_funcao": 19362.3,
+        "verbas_eventuais": 5662.26,
+        "remuneracao_basica": 48584.85
+      },
+      "chave_pessoa": "cfb56b61b1592c5b"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 68246.62,
+      "cargo": "ADVOGADO",
+      "funcao": "EC 01 - CHEFE DA AUDIT",
+      "liquido": 51922.56,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 68246.62,
+      "cod_orgao": "0550001",
+      "excedente": 21880.43,
+      "matricula": "20605",
+      "competencia": "2026-03",
+      "componentes": {
+        "irrf": 15335.99,
+        "seg_social": 988.07,
+        "valor_funcao": 19362.3,
+        "remuneracao_basica": 48861.28,
+        "outros_recebimentos": 23.04
+      },
+      "chave_pessoa": "cfb56b61b1592c5b"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 68223.58,
+      "cargo": "ADVOGADO",
+      "funcao": "EC 01 - CHEFE DA AUDIT",
+      "liquido": 51905.85,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 68223.58,
+      "cod_orgao": "0550001",
+      "excedente": 21857.39,
+      "matricula": "20605",
+      "competencia": "2026-04",
+      "componentes": {
+        "irrf": 15329.66,
+        "seg_social": 988.07,
+        "valor_funcao": 19362.3,
+        "remuneracao_basica": 48861.28
+      },
+      "chave_pessoa": "cfb56b61b1592c5b"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 68223.58,
+      "cargo": "ADVOGADO",
+      "funcao": "EC 01 - CHEFE DA AUDIT",
+      "liquido": 51905.85,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 68223.58,
+      "cod_orgao": "0550001",
+      "excedente": 21857.39,
+      "matricula": "20605",
+      "competencia": "2026-05",
+      "componentes": {
+        "irrf": 15329.66,
+        "seg_social": 988.07,
+        "valor_funcao": 19362.3,
+        "remuneracao_basica": 48861.28
+      },
+      "chave_pessoa": "cfb56b61b1592c5b"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 84142.42,
+      "cargo": "ADVOGADO",
+      "funcao": "EC 01 - CHEFE DA AUDIT",
+      "liquido": 64881.06,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 68223.58,
+      "cod_orgao": "0550001",
+      "excedente": 21857.39,
+      "matricula": "20605",
+      "competencia": "2026-06",
+      "componentes": {
+        "irrf": 18273.29,
+        "seg_social": 988.07,
+        "valor_funcao": 19362.3,
+        "verbas_eventuais": 15918.84,
+        "remuneracao_basica": 48861.28
+      },
+      "chave_pessoa": "cfb56b61b1592c5b"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 68223.58,
+      "cargo": "ADVOGADO",
+      "funcao": "EC 01 - CHEFE DA AUDIT",
+      "liquido": 51905.85,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 68223.58,
+      "cod_orgao": "0550001",
+      "excedente": 21857.39,
+      "matricula": "20605",
+      "competencia": "2026-08",
+      "componentes": {
+        "irrf": 15329.66,
+        "seg_social": 988.07,
+        "valor_funcao": 19362.3,
+        "remuneracao_basica": 48861.28
+      },
+      "chave_pessoa": "cfb56b61b1592c5b"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 68223.58,
+      "cargo": "ADVOGADO",
+      "funcao": "EC 01 - CHEFE DA AUDIT",
+      "liquido": 51905.85,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 68223.58,
+      "cod_orgao": "0550001",
+      "excedente": 21857.39,
+      "matricula": "20605",
+      "competencia": "2026-09",
+      "componentes": {
+        "irrf": 15329.66,
+        "seg_social": 988.07,
+        "valor_funcao": 19362.3,
+        "remuneracao_basica": 48861.28
+      },
+      "chave_pessoa": "cfb56b61b1592c5b"
+    }
+  ],
+  "memoria_calculo": "[2026-01] base = bruto 68010.44 - redutor 0.00 - fora do teto 0.00 (beneficios, verbas_eventuais, licenca_premio) = 68010.44; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68010.44 - 46366.19 = R$ 21644.25\n[2026-02] base = bruto 73609.41 - redutor 0.00 - fora do teto 5662.26 (beneficios, verbas_eventuais, licenca_premio) = 67947.15; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 67947.15 - 46366.19 = R$ 21580.96\n[2026-03] base = bruto 68246.62 - redutor 0.00 - fora do teto 0.00 (beneficios, verbas_eventuais, licenca_premio) = 68246.62; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68246.62 - 46366.19 = R$ 21880.43\n[2026-04] base = bruto 68223.58 - redutor 0.00 - fora do teto 0.00 (beneficios, verbas_eventuais, licenca_premio) = 68223.58; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68223.58 - 46366.19 = R$ 21857.39\n[2026-05] base = bruto 68223.58 - redutor 0.00 - fora do teto 0.00 (beneficios, verbas_eventuais, licenca_premio) = 68223.58; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68223.58 - 46366.19 = R$ 21857.39\n[2026-06] base = bruto 84142.42 - redutor 0.00 - fora do teto 15918.84 (beneficios, verbas_eventuais, licenca_premio) = 68223.58; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68223.58 - 46366.19 = R$ 21857.39\n[2026-08] base = bruto 68223.58 - redutor 0.00 - fora do teto 0.00 (beneficios, verbas_eventuais, licenca_premio) = 68223.58; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68223.58 - 46366.19 = R$ 21857.39\n[2026-09] base = bruto 68223.58 - redutor 0.00 - fora do teto 0.00 (beneficios, verbas_eventuais, licenca_premio) = 68223.58; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68223.58 - 46366.19 = R$ 21857.39",
+  "impacto": {
+    "valor_mensal": 21857.39,
+    "meses": 8,
+    "valor_potencial": 174392.59,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-01": {
+        "valor_potencial": 21644.25,
+        "valor_envolvido": 0.0
+      },
+      "2026-02": {
+        "valor_potencial": 21580.96,
+        "valor_envolvido": 0.0
+      },
+      "2026-03": {
+        "valor_potencial": 21880.43,
+        "valor_envolvido": 0.0
+      },
+      "2026-04": {
+        "valor_potencial": 21857.39,
+        "valor_envolvido": 0.0
+      },
+      "2026-05": {
+        "valor_potencial": 21857.39,
+        "valor_envolvido": 0.0
+      },
+      "2026-06": {
+        "valor_potencial": 21857.39,
+        "valor_envolvido": 0.0
+      },
+      "2026-08": {
+        "valor_potencial": 21857.39,
+        "valor_envolvido": 0.0
+      },
+      "2026-09": {
+        "valor_potencial": 21857.39,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 68.0,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 68.0,
+      "fatores": {
+        "base": {
+          "pontos": 22.5,
+          "prioridade": 9
+        },
+        "meses": {
+          "meses": 8,
+          "pontos": 18.0,
+          "contados": 6
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 20.0,
+          "pontos_faixa": 20.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 21799.07
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 0.0,
+          "regras": []
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "alta",
+      "rebaixada_por_sombra": true
+    }
+  },
+  "tratamento": {
+    "solucao": "Reaplicar o redutor, reclassificar componentes, recalcular competências",
+    "responsavel": "Folha / Central de Teto",
+    "prazo_triagem": "2026-12-11 20:32:36.807470-03:00",
+    "prazo_decisao": "2027-01-08 20:32:36.807470-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 20:32:36.807470-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 12,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-29 00:06:54.088694-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 18,
+        "competencias": [
+          "2026-08"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "quando": "2026-11-29 00:31:54.293620-03:00",
+      "ator": "motor",
+      "acao": "repontuada",
+      "detalhe": {
+        "de": {
+          "modo": "sombra",
+          "pontuacao": 56.0,
+          "criticidade": "media"
+        },
+        "para": {
+          "modo": "sombra",
+          "pontuacao": 56.0,
+          "criticidade": "media"
+        },
+        "execucao_id": 21,
+        "prazo_triagem": [
+          "2026-12-11 20:32:36.807588-03:00",
+          "2026-12-11 20:32:36.807470-03:00"
+        ]
+      }
+    },
+    {
+      "quando": "2026-11-29 00:42:33.220863-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 26,
+        "competencias": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}

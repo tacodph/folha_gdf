@@ -1,0 +1,177 @@
+{
+  "identificacao": {
+    "id": 17505,
+    "chave": "E-02|0100990|01129538|valor_funcao",
+    "regra": "E-02",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-08",
+    "competencia_final": "2026-09",
+    "cod_orgao": "0100990",
+    "orgao": "INSTITUTO DE PREVIDENCIA DOS SERVIDORES DO DISTRITO FEDERAL",
+    "matricula": "01129538",
+    "chave_pessoa": "f4c28746ce77123c",
+    "trilhas": [
+      "AUD-005",
+      "AUD-076",
+      "AUD-031",
+      "AUD-086"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Aposentado ou pensionista com parcela de atividade"
+  },
+  "divergencia": {
+    "encontrado": "Pensionista com valor_funcao R$ 24.243,83 (situação 'PENSAO')",
+    "esperado": "Aposentado ou pensionista sem hora extra, valor de função ou comissão",
+    "regra": "Aposentado ou pensionista com hora extra, valor de função ou comissão"
+  },
+  "evidencia": [
+    {
+      "bruto": 46844.43,
+      "cargo": "AUDITOR ATIV. URBANAS",
+      "funcao": null,
+      "situacao": "PENSAO",
+      "cod_orgao": "0100990",
+      "matricula": "01129538",
+      "competencia": "2026-08",
+      "valor_funcao": 24243.83,
+      "meses_carregados": 9,
+      "situacao_normalizada": "PENSIONISTA",
+      "meses_com_mesmo_valor": 9
+    },
+    {
+      "tipo": "regra_sobreposta",
+      "regra": "E-01",
+      "descricao": "valor_funcao R$ 24.243,83 sem função informada",
+      "competencia": "2026-08",
+      "memoria_calculo": "valor_funcao = 24243.83; funcao = '' (vazia ou equivalente a sem função). Caso (a): valor potencial = valor da parcela na competência = R$ 24243.83",
+      "valor_envolvido": 0.0,
+      "valor_potencial": 24243.83
+    },
+    {
+      "bruto": 71951.72,
+      "cargo": "AUDITOR ATIV. URBANAS",
+      "funcao": null,
+      "situacao": "PENSAO",
+      "cod_orgao": "0100990",
+      "matricula": "01129538",
+      "competencia": "2026-09",
+      "valor_funcao": 24243.83,
+      "meses_carregados": 9,
+      "situacao_normalizada": "PENSIONISTA",
+      "meses_com_mesmo_valor": 9
+    },
+    {
+      "tipo": "regra_sobreposta",
+      "regra": "E-01",
+      "descricao": "valor_funcao R$ 24.243,83 sem função informada",
+      "competencia": "2026-09",
+      "memoria_calculo": "valor_funcao = 24243.83; funcao = '' (vazia ou equivalente a sem função). Caso (a): valor potencial = valor da parcela na competência = R$ 24243.83",
+      "valor_envolvido": 0.0,
+      "valor_potencial": 24243.83
+    }
+  ],
+  "memoria_calculo": "[2026-08] situação original 'PENSAO' → categoria PENSIONISTA; valor_funcao = 24243.83. Mesmo valor em 9 de 9 competências carregadas do vínculo. Valor potencial = valor da parcela na competência = R$ 24243.83. Pode ser falso positivo por situação cadastrada errada ou parcela incorporada\n[2026-09] situação original 'PENSAO' → categoria PENSIONISTA; valor_funcao = 24243.83. Mesmo valor em 9 de 9 competências carregadas do vínculo. Valor potencial = valor da parcela na competência = R$ 24243.83. Pode ser falso positivo por situação cadastrada errada ou parcela incorporada",
+  "impacto": {
+    "valor_mensal": 24243.83,
+    "meses": 2,
+    "valor_potencial": 48487.66,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-08": {
+        "valor_potencial": 24243.83,
+        "valor_envolvido": 0.0
+      },
+      "2026-09": {
+        "valor_potencial": 24243.83,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 54.5,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 54.5,
+      "fatores": {
+        "base": {
+          "pontos": 17.5,
+          "prioridade": 7
+        },
+        "meses": {
+          "meses": 2,
+          "pontos": 6.0,
+          "contados": 2
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 20.0,
+          "pontos_faixa": 20.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 24243.83
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 3.5,
+          "regras": [
+            "E-01"
+          ]
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "media",
+      "rebaixada_por_sombra": false
+    }
+  },
+  "tratamento": {
+    "solucao": "Cessar a parcela de fato gerador extinto, ou regularizar o ato",
+    "responsavel": "Previdência / Folha",
+    "prazo_triagem": "2026-12-11 23:49:15.355888-03:00",
+    "prazo_decisao": "2027-01-08 23:49:15.355888-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 23:49:15.355787-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 17,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-29 00:07:00.192517-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 18,
+        "competencias": [
+          "2026-08"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "identificacao": {
+    "id": 276,
+    "chave": "B-01|0100019|00385603",
+    "regra": "B-01",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-01",
+    "competencia_final": "2026-09",
+    "cod_orgao": "0100019",
+    "orgao": "PROCURADORIA GERAL DO DISTRITO FEDERAL",
+    "matricula": "00385603",
+    "chave_pessoa": "60078a100dcc6f81",
+    "trilhas": [
+      "AUD-011",
+      "AUD-017",
+      "AUD-016..018"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Remuneração acima do teto após o redutor"
+  },
+  "divergencia": {
+    "encontrado": "Remuneração após o redutor R$ 55.682,31 acima do teto R$ 46.366,19 (excedente R$ 9.316,12)",
+    "esperado": "Base (bruto sem os componentes fora do teto, menos o redutor) até o teto vigente da categoria",
+    "regra": "Bruto menos redutor acima do teto vigente da categoria"
+  },
+  "evidencia": [
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 58670.7,
+      "cargo": "SUBPROCURADOR GERAL",
+      "funcao": null,
+      "liquido": 37464.22,
+      "situacao": "ATIVO",
+      "base_teto": 52857.45,
+      "cod_orgao": "0100019",
+      "excedente": 6491.26,
+      "matricula": "00385603",
+      "competencia": "2026-01",
+      "componentes": {
+        "irrf": 11841.97,
+        "beneficios": 2940.0,
+        "seg_social": 6491.26,
+        "teto_redutor": 2873.25,
+        "remuneracao_basica": 55730.7
+      },
+      "chave_pessoa": "60078a100dcc6f81"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 59421.77,
+      "cargo": "SUBPROCURADOR GERAL",
+      "funcao": null,
+      "liquido": 37464.22,
+      "situacao": "ATIVO",
+      "base_teto": 52857.45,
+      "cod_orgao": "0100019",
+      "excedente": 6491.26,
+      "matricula": "00385603",
+      "competencia": "2026-02",
+      "componentes": {
+        "irrf": 11841.97,
+        "beneficios": 2940.0,
+        "seg_social": 6491.26,
+        "teto_redutor": 3624.32,
+        "remuneracao_basica": 56481.77
+      },
+      "chave_pessoa": "60078a100dcc6f81"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 59421.77,
+      "cargo": "SUBPROCURADOR GERAL",
+      "funcao": null,
+      "liquido": 37464.22,
+      "situacao": "ATIVO",
+      "base_teto": 52857.45,
+      "cod_orgao": "0100019",
+      "excedente": 6491.26,
+      "matricula": "00385603",
+      "competencia": "2026-03",
+      "componentes": {
+        "irrf": 11841.97,
+        "beneficios": 2940.0,
+        "seg_social": 6491.26,
+        "teto_redutor": 3624.32,
+        "remuneracao_basica": 56481.77
+      },
+      "chave_pessoa": "60078a100dcc6f81"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 58246.78,
+      "cargo": "SUBPROCURADOR GERAL",
+      "funcao": null,
+      "liquido": 43396.55,
+      "situacao": "ATIVO",
+      "base_teto": 55306.78,
+      "cod_orgao": "0100019",
+      "excedente": 8940.59,
+      "matricula": "00385603",
+      "competencia": "2026-04",
+      "componentes": {
+        "irrf": 9533.96,
+        "beneficios": 2940.0,
+        "seg_social": 5316.27,
+        "remuneracao_basica": 55306.78
+      },
+      "chave_pessoa": "60078a100dcc6f81"
+    },
+    {
+      "tipo": "regra_sobreposta",
+      "regra": "B-03",
+      "descricao": "Redutor zerado (era R$ 3.624,32) com bruto parecido",
+      "competencia": "2026-04",
+      "memoria_calculo": "2026-03: bruto 59421.77, redutor 3624.32; 2026-04: bruto 58246.78 (-2.0%, limite ±10%), redutor 0.00 (-100.0%, limite ±30%). Valor envolvido = redutor anterior = R$ 3624.32",
+      "valor_envolvido": 3624.32,
+      "valor_potencial": 0.0
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 87781.65,
+      "cargo": "SUBPROCURADOR GERAL",
+      "funcao": null,
+      "liquido": 69450.53,
+      "situacao": "ATIVO",
+      "base_teto": 55306.78,
+      "cod_orgao": "0100019",
+      "excedente": 8940.59,
+      "matricula": "00385603",
+      "competencia": "2026-05",
+      "componentes": {
+        "irrf": 13014.85,
+        "beneficios": 2940.0,
+        "seg_social": 5316.27,
+        "verbas_eventuais": 29534.87,
+        "remuneracao_basica": 55306.78
+      },
+      "chave_pessoa": "60078a100dcc6f81"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 127772.54,
+      "cargo": "SUBPROCURADOR GERAL",
+      "funcao": null,
+      "liquido": 112922.31,
+      "situacao": "ATIVO",
+      "base_teto": 55682.31,
+      "cod_orgao": "0100019",
+      "excedente": 9316.12,
+      "matricula": "00385603",
+      "competencia": "2026-06",
+      "componentes": {
+        "irrf": 9533.96,
+        "beneficios": 2940.0,
+        "seg_social": 5316.27,
+        "licenca_premio": 46366.19,
+        "verbas_eventuais": 22784.04,
+        "remuneracao_basica": 55682.31
+      },
+      "chave_pessoa": "60078a100dcc6f81"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 63894.39,
+      "cargo": "SUBPROCURADOR GERAL",
+      "funcao": null,
+      "liquido": 49044.16,
+      "situacao": "ATIVO",
+      "base_teto": 60954.39,
+      "cod_orgao": "0100019",
+      "excedente": 14588.2,
+      "matricula": "00385603",
+      "competencia": "2026-07",
+      "componentes": {
+        "irrf": 9533.96,
+        "beneficios": 2940.0,
+        "seg_social": 5316.27,
+        "remuneracao_basica": 60954.39
+      },
+      "chave_pessoa": "60078a100dcc6f81"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 58622.31,
+      "cargo": "SUBPROCURADOR GERAL",
+      "funcao": null,
+      "liquido": 43772.08,
+      "situacao": "ATIVO",
+      "base_teto": 55682.31,
+      "cod_orgao": "0100019",
+      "excedente": 9316.12,
+      "matricula": "00385603",
+      "competencia": "2026-08",
+      "componentes": {
+        "irrf": 9533.96,
+        "beneficios": 2940.0,
+        "seg_social": 5316.27,
+        "remuneracao_basica": 55682.31
+      },
+      "chave_pessoa": "60078a100dcc6f81"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 58622.31,
+      "cargo": "SUBPROCURADOR GERAL",
+      "funcao": null,
+      "liquido": 43772.08,
+      "situacao": "ATIVO",
+      "base_teto": 55682.31,
+      "cod_orgao": "0100019",
+      "excedente": 9316.12,
+      "matricula": "00385603",
+      "competencia": "2026-09",
+      "componentes": {
+        "irrf": 9533.96,
+        "beneficios": 2940.0,
+        "seg_social": 5316.27,
+        "remuneracao_basica": 55682.31
+      },
+      "chave_pessoa": "60078a100dcc6f81"
+    }
+  ],
+  "memoria_calculo": "[2026-01] base = bruto 58670.70 - redutor 2873.25 - fora do teto 2940.00 (beneficios, verbas_eventuais, licenca_premio) = 52857.45; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 52857.45 - 46366.19 = R$ 6491.26\n[2026-02] base = bruto 59421.77 - redutor 3624.32 - fora do teto 2940.00 (beneficios, verbas_eventuais, licenca_premio) = 52857.45; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 52857.45 - 46366.19 = R$ 6491.26\n[2026-03] base = bruto 59421.77 - redutor 3624.32 - fora do teto 2940.00 (beneficios, verbas_eventuais, licenca_premio) = 52857.45; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 52857.45 - 46366.19 = R$ 6491.26\n[2026-04] base = bruto 58246.78 - redutor 0.00 - fora do teto 2940.00 (beneficios, verbas_eventuais, licenca_premio) = 55306.78; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 55306.78 - 46366.19 = R$ 8940.59\n[2026-05] base = bruto 87781.65 - redutor 0.00 - fora do teto 32474.87 (beneficios, verbas_eventuais, licenca_premio) = 55306.78; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 55306.78 - 46366.19 = R$ 8940.59\n[2026-06] base = bruto 127772.54 - redutor 0.00 - fora do teto 72090.23 (beneficios, verbas_eventuais, licenca_premio) = 55682.31; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 55682.31 - 46366.19 = R$ 9316.12\n[2026-07] base = bruto 63894.39 - redutor 0.00 - fora do teto 2940.00 (beneficios, verbas_eventuais, licenca_premio) = 60954.39; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 60954.39 - 46366.19 = R$ 14588.20\n[2026-08] base = bruto 58622.31 - redutor 0.00 - fora do teto 2940.00 (beneficios, verbas_eventuais, licenca_premio) = 55682.31; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 55682.31 - 46366.19 = R$ 9316.12\n[2026-09] base = bruto 58622.31 - redutor 0.00 - fora do teto 2940.00 (beneficios, verbas_eventuais, licenca_premio) = 55682.31; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 55682.31 - 46366.19 = R$ 9316.12",
+  "impacto": {
+    "valor_mensal": 9316.12,
+    "meses": 9,
+    "valor_potencial": 79891.52,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-01": {
+        "valor_potencial": 6491.26,
+        "valor_envolvido": 0.0
+      },
+      "2026-02": {
+        "valor_potencial": 6491.26,
+        "valor_envolvido": 0.0
+      },
+      "2026-03": {
+        "valor_potencial": 6491.26,
+        "valor_envolvido": 0.0
+      },
+      "2026-04": {
+        "valor_potencial": 8940.59,
+        "valor_envolvido": 0.0
+      },
+      "2026-05": {
+        "valor_potencial": 8940.59,
+        "valor_envolvido": 0.0
+      },
+      "2026-06": {
+        "valor_potencial": 9316.12,
+        "valor_envolvido": 0.0
+      },
+      "2026-07": {
+        "valor_potencial": 14588.2,
+        "valor_envolvido": 0.0
+      },
+      "2026-08": {
+        "valor_potencial": 9316.12,
+        "valor_envolvido": 0.0
+      },
+      "2026-09": {
+        "valor_potencial": 9316.12,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 66.5,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 66.5,
+      "fatores": {
+        "base": {
+          "pontos": 22.5,
+          "prioridade": 9
+        },
+        "meses": {
+          "meses": 9,
+          "pontos": 18.0,
+          "contados": 6
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 15.0,
+          "pontos_faixa": 15.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 8876.84
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 3.5,
+          "regras": [
+            "B-03"
+          ]
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "alta",
+      "rebaixada_por_sombra": true
+    }
+  },
+  "tratamento": {
+    "solucao": "Reaplicar o redutor, reclassificar componentes, recalcular competências",
+    "responsavel": "Folha / Central de Teto",
+    "prazo_triagem": "2026-12-11 20:32:36.807470-03:00",
+    "prazo_decisao": "2027-01-08 20:32:36.807470-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 20:32:36.807470-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 12,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-29 00:06:54.088694-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 18,
+        "competencias": [
+          "2026-08"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "quando": "2026-11-29 00:31:54.293620-03:00",
+      "ator": "motor",
+      "acao": "repontuada",
+      "detalhe": {
+        "de": {
+          "modo": "sombra",
+          "pontuacao": 51.0,
+          "criticidade": "media"
+        },
+        "para": {
+          "modo": "sombra",
+          "pontuacao": 51.0,
+          "criticidade": "media"
+        },
+        "execucao_id": 21,
+        "prazo_triagem": [
+          "2026-12-11 20:32:36.807588-03:00",
+          "2026-12-11 20:32:36.807470-03:00"
+        ]
+      }
+    },
+    {
+      "quando": "2026-11-29 00:42:33.220863-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 26,
+        "competencias": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}

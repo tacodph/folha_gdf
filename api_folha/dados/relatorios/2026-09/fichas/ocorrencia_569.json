@@ -1,0 +1,153 @@
+{
+  "identificacao": {
+    "id": 569,
+    "chave": "B-01|0100652|00394475",
+    "regra": "B-01",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-09",
+    "competencia_final": "2026-09",
+    "cod_orgao": "0100652",
+    "orgao": "SECRETARIA DE ESTADO DE EDUCACAO DO DISTRITO FEDERAL",
+    "matricula": "00394475",
+    "chave_pessoa": "e875eb7c9cdc5ede",
+    "trilhas": [
+      "AUD-011",
+      "AUD-017"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Remuneração acima do teto após o redutor"
+  },
+  "divergencia": {
+    "encontrado": "Remuneração após o redutor R$ 209.881,66 acima do teto R$ 46.366,19 (excedente R$ 163.515,47)",
+    "esperado": "Base (bruto sem os componentes fora do teto, menos o redutor) até o teto vigente da categoria",
+    "regra": "Bruto menos redutor acima do teto vigente da categoria"
+  },
+  "evidencia": [
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 210061.73,
+      "cargo": "PROFESSOR DE EDUC. BASICA",
+      "funcao": null,
+      "liquido": 210061.73,
+      "situacao": "APOSENTADO",
+      "base_teto": 209881.66,
+      "cod_orgao": "0100652",
+      "excedente": 163515.47,
+      "matricula": "00394475",
+      "competencia": "2026-09",
+      "componentes": {
+        "verbas_eventuais": 180.07,
+        "verbas_judiciais": 195306.08,
+        "remuneracao_basica": 14575.58
+      },
+      "chave_pessoa": "e875eb7c9cdc5ede"
+    }
+  ],
+  "memoria_calculo": "[2026-09] base = bruto 210061.73 - redutor 0.00 - fora do teto 180.07 (beneficios, verbas_eventuais, licenca_premio) = 209881.66; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 209881.66 - 46366.19 = R$ 163515.47",
+  "impacto": {
+    "valor_mensal": 163515.47,
+    "meses": 1,
+    "valor_potencial": 163515.47,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-09": {
+        "valor_potencial": 163515.47,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 58.0,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 58.0,
+      "fatores": {
+        "base": {
+          "pontos": 22.5,
+          "prioridade": 9
+        },
+        "meses": {
+          "meses": 1,
+          "pontos": 3.0,
+          "contados": 1
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 25.0,
+          "pontos_faixa": 25.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 163515.47
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 0.0,
+          "regras": []
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "alta",
+      "rebaixada_por_sombra": true
+    }
+  },
+  "tratamento": {
+    "solucao": "Reaplicar o redutor, reclassificar componentes, recalcular competências",
+    "responsavel": "Folha / Central de Teto",
+    "prazo_triagem": "2026-12-11 20:32:36.807588-03:00",
+    "prazo_decisao": "2027-01-08 20:32:36.807588-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 20:32:36.807470-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 12,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-29 00:06:54.088694-03:00",
+      "ator": "motor",
+      "acao": "repontuada",
+      "detalhe": {
+        "de": {
+          "modo": "sombra",
+          "pontuacao": null,
+          "criticidade": "media"
+        },
+        "para": {
+          "modo": "sombra",
+          "pontuacao": 58.0,
+          "criticidade": "media"
+        },
+        "execucao_id": 18
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}

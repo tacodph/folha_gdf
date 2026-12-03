@@ -1,0 +1,426 @@
+{
+  "identificacao": {
+    "id": 877,
+    "chave": "B-01|0731502|504734",
+    "regra": "B-01",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-01",
+    "competencia_final": "2026-09",
+    "cod_orgao": "0731502",
+    "orgao": "CAESB - COMPANHIA DE SANEAMENTO AMBIENTAL DO DISTRITO FEDERAL",
+    "matricula": "504734",
+    "chave_pessoa": "30390ba8f17a9eed",
+    "trilhas": [
+      "AUD-011",
+      "AUD-017"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Remuneração acima do teto após o redutor"
+  },
+  "divergencia": {
+    "encontrado": "Remuneração após o redutor R$ 68.502,20 acima do teto R$ 46.366,19 (excedente R$ 22.136,01)",
+    "esperado": "Base (bruto sem os componentes fora do teto, menos o redutor) até o teto vigente da categoria",
+    "regra": "Bruto menos redutor acima do teto vigente da categoria"
+  },
+  "evidencia": [
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 67917.91,
+      "cargo": "ENGENHEIRO CIVIL",
+      "funcao": "FIAD       - FUNCAO INCORPORADA ADMINISTRATIVAMENTE",
+      "liquido": 42804.89,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 65797.91,
+      "cod_orgao": "0731502",
+      "excedente": 19431.72,
+      "matricula": "504734",
+      "competencia": "2026-01",
+      "componentes": {
+        "irrf": 14329.71,
+        "beneficios": 2120.0,
+        "seg_social": 988.07,
+        "valor_funcao": 9115.64,
+        "remuneracao_basica": 56682.27,
+        "outros_descontos_obrigatorios": 9795.24
+      },
+      "chave_pessoa": "30390ba8f17a9eed"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 67917.91,
+      "cargo": "ENGENHEIRO CIVIL",
+      "funcao": "FIAD       - FUNCAO INCORPORADA ADMINISTRATIVAMENTE",
+      "liquido": 42804.89,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 65797.91,
+      "cod_orgao": "0731502",
+      "excedente": 19431.72,
+      "matricula": "504734",
+      "competencia": "2026-02",
+      "componentes": {
+        "irrf": 14329.71,
+        "beneficios": 2120.0,
+        "seg_social": 988.07,
+        "valor_funcao": 9115.64,
+        "remuneracao_basica": 56682.27,
+        "outros_descontos_obrigatorios": 9795.24
+      },
+      "chave_pessoa": "30390ba8f17a9eed"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 67917.91,
+      "cargo": "ENGENHEIRO CIVIL",
+      "funcao": "FIAD       - FUNCAO INCORPORADA ADMINISTRATIVAMENTE",
+      "liquido": 42804.89,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 65797.91,
+      "cod_orgao": "0731502",
+      "excedente": 19431.72,
+      "matricula": "504734",
+      "competencia": "2026-03",
+      "componentes": {
+        "irrf": 14329.71,
+        "beneficios": 2120.0,
+        "seg_social": 988.07,
+        "valor_funcao": 9115.64,
+        "remuneracao_basica": 56682.27,
+        "outros_descontos_obrigatorios": 9795.24
+      },
+      "chave_pessoa": "30390ba8f17a9eed"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 107226.54,
+      "cargo": "ENGENHEIRO CIVIL",
+      "funcao": "FIAD       - FUNCAO INCORPORADA ADMINISTRATIVAMENTE",
+      "liquido": 74470.45,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 65797.91,
+      "cod_orgao": "0731502",
+      "excedente": 19431.72,
+      "matricula": "504734",
+      "competencia": "2026-04",
+      "componentes": {
+        "irrf": 21972.78,
+        "beneficios": 2120.0,
+        "seg_social": 988.07,
+        "valor_funcao": 9115.64,
+        "verbas_eventuais": 39308.63,
+        "remuneracao_basica": 56682.27,
+        "outros_descontos_obrigatorios": 9795.24
+      },
+      "chave_pessoa": "30390ba8f17a9eed"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 70748.8,
+      "cargo": "ENGENHEIRO CIVIL",
+      "funcao": "FIAD       - FUNCAO INCORPORADA ADMINISTRATIVAMENTE",
+      "liquido": 44597.02,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 68502.2,
+      "cod_orgao": "0731502",
+      "excedente": 22136.01,
+      "matricula": "504734",
+      "competencia": "2026-05",
+      "componentes": {
+        "irrf": 14967.17,
+        "beneficios": 2246.6,
+        "seg_social": 988.07,
+        "valor_funcao": 9490.29,
+        "remuneracao_basica": 59011.91,
+        "outros_descontos_obrigatorios": 10196.54
+      },
+      "chave_pessoa": "30390ba8f17a9eed"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 104960.34,
+      "cargo": "ENGENHEIRO CIVIL",
+      "funcao": "FIAD       - FUNCAO INCORPORADA ADMINISTRATIVAMENTE",
+      "liquido": 78808.56,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 68502.2,
+      "cod_orgao": "0731502",
+      "excedente": 22136.01,
+      "matricula": "504734",
+      "competencia": "2026-06",
+      "componentes": {
+        "irrf": 14967.17,
+        "beneficios": 2207.04,
+        "seg_social": 988.07,
+        "valor_funcao": 9490.29,
+        "verbas_eventuais": 34251.1,
+        "remuneracao_basica": 59011.91,
+        "outros_descontos_obrigatorios": 10196.54
+      },
+      "chave_pessoa": "30390ba8f17a9eed"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 70709.24,
+      "cargo": "ENGENHEIRO CIVIL",
+      "funcao": "FIAD       - FUNCAO INCORPORADA ADMINISTRATIVAMENTE",
+      "liquido": 43138.84,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 68502.2,
+      "cod_orgao": "0731502",
+      "excedente": 22136.01,
+      "matricula": "504734",
+      "competencia": "2026-07",
+      "componentes": {
+        "irrf": 14429.08,
+        "beneficios": 2207.04,
+        "seg_social": 988.07,
+        "valor_funcao": 9490.29,
+        "remuneracao_basica": 59011.91,
+        "outros_descontos_obrigatorios": 12153.25
+      },
+      "chave_pessoa": "30390ba8f17a9eed"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 72334.24,
+      "cargo": "ENGENHEIRO CIVIL",
+      "funcao": "FIAD       - FUNCAO INCORPORADA ADMINISTRATIVAMENTE",
+      "liquido": 44054.53,
+      "situacao": "ATIVO PERMANENTE",
+      "base_teto": 68502.2,
+      "cod_orgao": "0731502",
+      "excedente": 22136.01,
+      "matricula": "504734",
+      "competencia": "2026-09",
+      "componentes": {
+        "irrf": 14160.03,
+        "beneficios": 2207.04,
+        "seg_social": 988.07,
+        "valor_funcao": 9490.29,
+        "verbas_eventuais": 1625.0,
+        "remuneracao_basica": 59011.91,
+        "outros_descontos_obrigatorios": 13131.61
+      },
+      "chave_pessoa": "30390ba8f17a9eed"
+    }
+  ],
+  "memoria_calculo": "[2026-01] base = bruto 67917.91 - redutor 0.00 - fora do teto 2120.00 (beneficios, verbas_eventuais, licenca_premio) = 65797.91; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 65797.91 - 46366.19 = R$ 19431.72\n[2026-02] base = bruto 67917.91 - redutor 0.00 - fora do teto 2120.00 (beneficios, verbas_eventuais, licenca_premio) = 65797.91; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 65797.91 - 46366.19 = R$ 19431.72\n[2026-03] base = bruto 67917.91 - redutor 0.00 - fora do teto 2120.00 (beneficios, verbas_eventuais, licenca_premio) = 65797.91; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 65797.91 - 46366.19 = R$ 19431.72\n[2026-04] base = bruto 107226.54 - redutor 0.00 - fora do teto 41428.63 (beneficios, verbas_eventuais, licenca_premio) = 65797.91; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 65797.91 - 46366.19 = R$ 19431.72\n[2026-05] base = bruto 70748.80 - redutor 0.00 - fora do teto 2246.60 (beneficios, verbas_eventuais, licenca_premio) = 68502.20; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68502.20 - 46366.19 = R$ 22136.01\n[2026-06] base = bruto 104960.34 - redutor 0.00 - fora do teto 36458.14 (beneficios, verbas_eventuais, licenca_premio) = 68502.20; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68502.20 - 46366.19 = R$ 22136.01\n[2026-07] base = bruto 70709.24 - redutor 0.00 - fora do teto 2207.04 (beneficios, verbas_eventuais, licenca_premio) = 68502.20; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68502.20 - 46366.19 = R$ 22136.01\n[2026-09] base = bruto 72334.24 - redutor 0.00 - fora do teto 3832.04 (beneficios, verbas_eventuais, licenca_premio) = 68502.20; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 68502.20 - 46366.19 = R$ 22136.01",
+  "impacto": {
+    "valor_mensal": 22136.01,
+    "meses": 8,
+    "valor_potencial": 166270.92,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-01": {
+        "valor_potencial": 19431.72,
+        "valor_envolvido": 0.0
+      },
+      "2026-02": {
+        "valor_potencial": 19431.72,
+        "valor_envolvido": 0.0
+      },
+      "2026-03": {
+        "valor_potencial": 19431.72,
+        "valor_envolvido": 0.0
+      },
+      "2026-04": {
+        "valor_potencial": 19431.72,
+        "valor_envolvido": 0.0
+      },
+      "2026-05": {
+        "valor_potencial": 22136.01,
+        "valor_envolvido": 0.0
+      },
+      "2026-06": {
+        "valor_potencial": 22136.01,
+        "valor_envolvido": 0.0
+      },
+      "2026-07": {
+        "valor_potencial": 22136.01,
+        "valor_envolvido": 0.0
+      },
+      "2026-09": {
+        "valor_potencial": 22136.01,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 68.0,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 68.0,
+      "fatores": {
+        "base": {
+          "pontos": 22.5,
+          "prioridade": 9
+        },
+        "meses": {
+          "meses": 8,
+          "pontos": 18.0,
+          "contados": 6
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 20.0,
+          "pontos_faixa": 20.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 20783.87
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 0.0,
+          "regras": []
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "alta",
+      "rebaixada_por_sombra": true
+    }
+  },
+  "tratamento": {
+    "solucao": "Reaplicar o redutor, reclassificar componentes, recalcular competências",
+    "responsavel": "Folha / Central de Teto",
+    "prazo_triagem": "2026-12-11 20:32:36.807470-03:00",
+    "prazo_decisao": "2027-01-08 20:32:36.807470-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 20:32:36.807470-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 12,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-29 00:06:54.088694-03:00",
+      "ator": "motor",
+      "acao": "repontuada",
+      "detalhe": {
+        "de": {
+          "modo": "sombra",
+          "pontuacao": null,
+          "criticidade": "media"
+        },
+        "para": {
+          "modo": "sombra",
+          "pontuacao": 53.0,
+          "criticidade": "media"
+        },
+        "execucao_id": 18
+      }
+    },
+    {
+      "quando": "2026-11-29 00:31:54.293620-03:00",
+      "ator": "motor",
+      "acao": "repontuada",
+      "detalhe": {
+        "de": {
+          "modo": "sombra",
+          "pontuacao": 53.0,
+          "criticidade": "media"
+        },
+        "para": {
+          "modo": "sombra",
+          "pontuacao": 53.0,
+          "criticidade": "media"
+        },
+        "execucao_id": 21,
+        "prazo_triagem": [
+          "2026-12-11 20:32:36.807588-03:00",
+          "2026-12-11 20:32:36.807470-03:00"
+        ]
+      }
+    },
+    {
+      "quando": "2026-11-29 00:42:33.220863-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 26,
+        "competencias": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}

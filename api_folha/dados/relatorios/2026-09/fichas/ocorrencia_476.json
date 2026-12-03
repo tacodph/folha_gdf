@@ -1,0 +1,155 @@
+{
+  "identificacao": {
+    "id": 476,
+    "chave": "B-01|0100552|01378139",
+    "regra": "B-01",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-09",
+    "competencia_final": "2026-09",
+    "cod_orgao": "0100552",
+    "orgao": "SECRETARIA DE ESTADO DE SAUDE",
+    "matricula": "01378139",
+    "chave_pessoa": "b38f1172ce38730d",
+    "trilhas": [
+      "AUD-011",
+      "AUD-017"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Remuneração acima do teto após o redutor"
+  },
+  "divergencia": {
+    "encontrado": "Remuneração após o redutor R$ 180.472,29 acima do teto R$ 46.366,19 (excedente R$ 134.106,10)",
+    "esperado": "Base (bruto sem os componentes fora do teto, menos o redutor) até o teto vigente da categoria",
+    "regra": "Bruto menos redutor acima do teto vigente da categoria"
+  },
+  "evidencia": [
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 180472.29,
+      "cargo": "MEDICO - GINECO.E OBSTETRICI",
+      "funcao": null,
+      "liquido": 140425.65,
+      "situacao": "APOSENTADO",
+      "base_teto": 180472.29,
+      "cod_orgao": "0100552",
+      "excedente": 134106.1,
+      "matricula": "01378139",
+      "competencia": "2026-09",
+      "componentes": {
+        "irrf": 11831.44,
+        "seg_social": 6611.7,
+        "pagamentos_a_maior": 21603.5,
+        "remuneracao_basica": 30113.34,
+        "outros_recebimentos": 150358.95
+      },
+      "chave_pessoa": "b38f1172ce38730d"
+    }
+  ],
+  "memoria_calculo": "[2026-09] base = bruto 180472.29 - redutor 0.00 - fora do teto 0.00 (beneficios, verbas_eventuais, licenca_premio) = 180472.29; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 180472.29 - 46366.19 = R$ 134106.10",
+  "impacto": {
+    "valor_mensal": 134106.1,
+    "meses": 1,
+    "valor_potencial": 134106.1,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-09": {
+        "valor_potencial": 134106.1,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 58.0,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 58.0,
+      "fatores": {
+        "base": {
+          "pontos": 22.5,
+          "prioridade": 9
+        },
+        "meses": {
+          "meses": 1,
+          "pontos": 3.0,
+          "contados": 1
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 25.0,
+          "pontos_faixa": 25.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 134106.1
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 0.0,
+          "regras": []
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "alta",
+      "rebaixada_por_sombra": true
+    }
+  },
+  "tratamento": {
+    "solucao": "Reaplicar o redutor, reclassificar componentes, recalcular competências",
+    "responsavel": "Folha / Central de Teto",
+    "prazo_triagem": "2026-12-11 20:32:36.807588-03:00",
+    "prazo_decisao": "2027-01-08 20:32:36.807588-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 20:32:36.807470-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 12,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-29 00:06:54.088694-03:00",
+      "ator": "motor",
+      "acao": "repontuada",
+      "detalhe": {
+        "de": {
+          "modo": "sombra",
+          "pontuacao": null,
+          "criticidade": "media"
+        },
+        "para": {
+          "modo": "sombra",
+          "pontuacao": 58.0,
+          "criticidade": "media"
+        },
+        "execucao_id": 18
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}

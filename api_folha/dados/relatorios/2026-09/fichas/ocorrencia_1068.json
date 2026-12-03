@@ -1,0 +1,219 @@
+{
+  "identificacao": {
+    "id": 1068,
+    "chave": "B-02|21ac0f5273cf3057",
+    "regra": "B-02",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-08",
+    "competencia_final": "2026-09",
+    "cod_orgao": "0100019",
+    "orgao": "PROCURADORIA GERAL DO DISTRITO FEDERAL",
+    "matricula": "00969222",
+    "chave_pessoa": "21ac0f5273cf3057",
+    "trilhas": [
+      "AUD-014"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Soma dos vínculos acima do teto"
+  },
+  "divergencia": {
+    "encontrado": "2 vínculos somam R$ 56.505,61, acima do teto R$ 46.366,19; 1 vínculo(s) em outro órgão (risco de homônimo)",
+    "esperado": "Soma das bases dos vínculos da pessoa até o teto, quando a soma se aplica",
+    "regra": "Soma dos vínculos da mesma pessoa acima do teto"
+  },
+  "evidencia": [
+    {
+      "teto": 46366.19,
+      "bruto": 63897.31,
+      "cargo": "SUBPROCURADOR GERAL",
+      "orgao": "PROCURADORIA GERAL DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 44766.89,
+      "situacao": "ATIVO",
+      "base_teto": 48252.84,
+      "categoria": "geral",
+      "cod_orgao": "0100019",
+      "matricula": "00969222",
+      "competencia": "2026-08",
+      "chave_pessoa": "21ac0f5273cf3057",
+      "orgao_diferente": false
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 47851.11,
+      "cargo": "SUBPROCURADOR GERAL",
+      "orgao": "FUNDO DA PROCURADORIA DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 38142.09,
+      "situacao": null,
+      "base_teto": 41914.49,
+      "categoria": "geral",
+      "cod_orgao": "2501129",
+      "matricula": "00969222",
+      "competencia": "2026-08",
+      "chave_pessoa": "21ac0f5273cf3057",
+      "orgao_diferente": true
+    },
+    {
+      "tipo": "limitacao",
+      "texto": "chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.",
+      "orgaos": 2,
+      "vinculos_em_outro_orgao": 1
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 51192.84,
+      "cargo": "SUBPROCURADOR GERAL",
+      "orgao": "PROCURADORIA GERAL DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 35556.15,
+      "situacao": "ATIVO",
+      "base_teto": 48252.84,
+      "categoria": "geral",
+      "cod_orgao": "0100019",
+      "matricula": "00969222",
+      "competencia": "2026-09",
+      "chave_pessoa": "21ac0f5273cf3057",
+      "orgao_diferente": false
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 14189.39,
+      "cargo": "SUBPROCURADOR GERAL",
+      "orgao": "FUNDO DA PROCURADORIA DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 12828.61,
+      "situacao": null,
+      "base_teto": 8252.77,
+      "categoria": "geral",
+      "cod_orgao": "2501129",
+      "matricula": "00969222",
+      "competencia": "2026-09",
+      "chave_pessoa": "21ac0f5273cf3057",
+      "orgao_diferente": true
+    },
+    {
+      "tipo": "limitacao",
+      "texto": "chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.",
+      "orgaos": 2,
+      "vinculos_em_outro_orgao": 1
+    }
+  ],
+  "memoria_calculo": "[2026-08] soma das bases (bruto - redutor - (beneficios + verbas_eventuais + licenca_premio)) dos 2 vínculos = 90167.33; teto (maior das categorias) = 46366.19; excedente já apontado pelo B-01 nos vínculos = 1886.65; excedente = 90167.33 - 46366.19 - 1886.65 = R$ 41914.49. chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.\n[2026-09] soma das bases (bruto - redutor - (beneficios + verbas_eventuais + licenca_premio)) dos 2 vínculos = 56505.61; teto (maior das categorias) = 46366.19; excedente já apontado pelo B-01 nos vínculos = 1886.65; excedente = 56505.61 - 46366.19 - 1886.65 = R$ 8252.77. chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.",
+  "impacto": {
+    "valor_mensal": 8252.77,
+    "meses": 2,
+    "valor_potencial": 50167.26,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-08": {
+        "valor_potencial": 41914.49,
+        "valor_envolvido": 0.0
+      },
+      "2026-09": {
+        "valor_potencial": 8252.77,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 53.5,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 53.5,
+      "fatores": {
+        "base": {
+          "pontos": 20.0,
+          "prioridade": 8
+        },
+        "meses": {
+          "meses": 2,
+          "pontos": 6.0,
+          "contados": 2
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 20.0,
+          "pontos_faixa": 20.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 25083.63
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 0.0,
+          "regras": []
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "media",
+      "rebaixada_por_sombra": false
+    }
+  },
+  "tratamento": {
+    "solucao": "Aplicar o teto sobre a soma, após confirmar que é a mesma pessoa",
+    "responsavel": "Folha / Central de Teto",
+    "prazo_triagem": "2026-12-11 20:32:37.148268-03:00",
+    "prazo_decisao": "2027-01-08 20:32:37.148268-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 20:32:37.148156-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 12,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-28 20:33:15.046118-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 13,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "quando": "2026-11-29 00:06:54.664648-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 18,
+        "competencias": [
+          "2026-08"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "identificacao": {
+    "id": 990,
+    "chave": "B-02|0e50eaf42d58203a",
+    "regra": "B-02",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-08",
+    "competencia_final": "2026-09",
+    "cod_orgao": "0100990",
+    "orgao": "INSTITUTO DE PREVIDENCIA DOS SERVIDORES DO DISTRITO FEDERAL",
+    "matricula": "00260193",
+    "chave_pessoa": "0e50eaf42d58203a",
+    "trilhas": [
+      "AUD-014"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Soma dos vínculos acima do teto"
+  },
+  "divergencia": {
+    "encontrado": "6 vínculos somam R$ 76.074,24, acima do teto R$ 46.366,19; 5 vínculo(s) em outro órgão (risco de homônimo)",
+    "esperado": "Soma das bases dos vínculos da pessoa até o teto, quando a soma se aplica",
+    "regra": "Soma dos vínculos da mesma pessoa acima do teto"
+  },
+  "evidencia": [
+    {
+      "teto": 46366.19,
+      "bruto": 48588.02,
+      "cargo": "AUDITOR DE CONTROLE INTERNO",
+      "orgao": "INSTITUTO DE PREVIDENCIA DOS SERVIDORES DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 25447.89,
+      "situacao": "APOSENTADO",
+      "base_teto": 41766.85,
+      "categoria": "geral",
+      "cod_orgao": "0100990",
+      "matricula": "00260193",
+      "competencia": "2026-08",
+      "chave_pessoa": "0e50eaf42d58203a",
+      "orgao_diferente": false
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 16813.75,
+      "cargo": "PROFESSOR DE EDUC. BASICA",
+      "orgao": "SECRETARIA DE ESTADO DE EDUCACAO DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 11633.07,
+      "situacao": "ATIVO",
+      "base_teto": 16173.75,
+      "categoria": "geral",
+      "cod_orgao": "0100652",
+      "matricula": "0048590X",
+      "competencia": "2026-08",
+      "chave_pessoa": "0e50eaf42d58203a",
+      "orgao_diferente": true
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 14394.33,
+      "cargo": null,
+      "orgao": "SECRETARIA DE ESTADO DE ECONOMIA DO DISTRITO FEDERAL",
+      "funcao": "CHEFE",
+      "liquido": 11054.38,
+      "situacao": "ATIVO",
+      "base_teto": 14394.33,
+      "categoria": "geral",
+      "cod_orgao": "0100007",
+      "matricula": "02876353",
+      "competencia": "2026-08",
+      "chave_pessoa": "0e50eaf42d58203a",
+      "orgao_diferente": true
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 4125.0,
+      "cargo": null,
+      "orgao": "COMPANHIA DE DESENVOLVIMENTO HABITACIONAL DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 4125.0,
+      "situacao": "OUTROS",
+      "base_teto": 4125.0,
+      "categoria": "geral",
+      "cod_orgao": "0100032",
+      "matricula": "00013994",
+      "competencia": "2026-08",
+      "chave_pessoa": "0e50eaf42d58203a",
+      "orgao_diferente": true
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 2057.55,
+      "cargo": null,
+      "orgao": "SECRETARIA DE ESTADO DE ECONOMIA DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 2057.55,
+      "situacao": "OUTROS",
+      "base_teto": 2057.55,
+      "categoria": "geral",
+      "cod_orgao": "0100007",
+      "matricula": "0287802X",
+      "competencia": "2026-08",
+      "chave_pessoa": "0e50eaf42d58203a",
+      "orgao_diferente": true
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 10255.12,
+      "cargo": "AUDITOR DE CONTROLE INTERNO",
+      "orgao": "FUNDO DE APRIMORAMENTO DO CONTROLE INTERNO DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 2469.64,
+      "situacao": "APOSENTADO",
+      "base_teto": 78.64,
+      "categoria": "geral",
+      "cod_orgao": "0100112",
+      "matricula": "00260193",
+      "competencia": "2026-08",
+      "chave_pessoa": "0e50eaf42d58203a",
+      "orgao_diferente": true
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 23286.57,
+      "cargo": "AUDITOR DE CONTROLE INTERNO",
+      "orgao": "SECRETARIA DE ESTADO DE ECONOMIA DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 23286.57,
+      "situacao": "APOSENTADO",
+      "base_teto": 0.0,
+      "categoria": "geral",
+      "cod_orgao": "0100007",
+      "matricula": "00260193",
+      "competencia": "2026-08",
+      "chave_pessoa": "0e50eaf42d58203a",
+      "orgao_diferente": true
+    },
+    {
+      "tipo": "limitacao",
+      "texto": "chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.",
+      "orgaos": 5,
+      "vinculos_em_outro_orgao": 6
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 48588.02,
+      "cargo": "AUDITOR DE CONTROLE INTERNO",
+      "orgao": "INSTITUTO DE PREVIDENCIA DOS SERVIDORES DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 26013.72,
+      "situacao": "APOSENTADO",
+      "base_teto": 41766.85,
+      "categoria": "geral",
+      "cod_orgao": "0100990",
+      "matricula": "00260193",
+      "competencia": "2026-09",
+      "chave_pessoa": "0e50eaf42d58203a",
+      "orgao_diferente": false
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 16813.75,
+      "cargo": "PROFESSOR DE EDUC. BASICA",
+      "orgao": "SECRETARIA DE ESTADO DE EDUCACAO DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 11633.07,
+      "situacao": "ATIVO",
+      "base_teto": 16173.75,
+      "categoria": "geral",
+      "cod_orgao": "0100652",
+      "matricula": "0048590X",
+      "competencia": "2026-09",
+      "chave_pessoa": "0e50eaf42d58203a",
+      "orgao_diferente": true
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 13930.0,
+      "cargo": null,
+      "orgao": "SECRETARIA DE ESTADO DE ECONOMIA DO DISTRITO FEDERAL",
+      "funcao": "CHEFE",
+      "liquido": 11007.98,
+      "situacao": "ATIVO",
+      "base_teto": 13930.0,
+      "categoria": "geral",
+      "cod_orgao": "0100007",
+      "matricula": "02876353",
+      "competencia": "2026-09",
+      "chave_pessoa": "0e50eaf42d58203a",
+      "orgao_diferente": true
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 4125.0,
+      "cargo": null,
+      "orgao": "COMPANHIA DE DESENVOLVIMENTO HABITACIONAL DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 4125.0,
+      "situacao": "OUTROS",
+      "base_teto": 4125.0,
+      "categoria": "geral",
+      "cod_orgao": "0100032",
+      "matricula": "00013994",
+      "competencia": "2026-09",
+      "chave_pessoa": "0e50eaf42d58203a",
+      "orgao_diferente": true
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 10255.12,
+      "cargo": "AUDITOR DE CONTROLE INTERNO",
+      "orgao": "FUNDO DE APRIMORAMENTO DO CONTROLE INTERNO DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 2469.64,
+      "situacao": "APOSENTADO",
+      "base_teto": 78.64,
+      "categoria": "geral",
+      "cod_orgao": "0100112",
+      "matricula": "00260193",
+      "competencia": "2026-09",
+      "chave_pessoa": "0e50eaf42d58203a",
+      "orgao_diferente": true
+    },
+    {
+      "teto": 46366.19,
+      "bruto": 23212.05,
+      "cargo": "AUDITOR DE CONTROLE INTERNO",
+      "orgao": "SECRETARIA DE ESTADO DE ECONOMIA DO DISTRITO FEDERAL",
+      "funcao": null,
+      "liquido": 23212.05,
+      "situacao": "APOSENTADO",
+      "base_teto": 0.0,
+      "categoria": "geral",
+      "cod_orgao": "0100007",
+      "matricula": "00260193",
+      "competencia": "2026-09",
+      "chave_pessoa": "0e50eaf42d58203a",
+      "orgao_diferente": true
+    },
+    {
+      "tipo": "limitacao",
+      "texto": "chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.",
+      "orgaos": 5,
+      "vinculos_em_outro_orgao": 5
+    }
+  ],
+  "memoria_calculo": "[2026-08] soma das bases (bruto - redutor - (beneficios + verbas_eventuais + licenca_premio)) dos 7 vínculos = 78596.12; teto (maior das categorias) = 46366.19; excedente já apontado pelo B-01 nos vínculos = 0.00; excedente = 78596.12 - 46366.19 - 0.00 = R$ 32229.93. chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.\n[2026-09] soma das bases (bruto - redutor - (beneficios + verbas_eventuais + licenca_premio)) dos 6 vínculos = 76074.24; teto (maior das categorias) = 46366.19; excedente já apontado pelo B-01 nos vínculos = 0.00; excedente = 76074.24 - 46366.19 - 0.00 = R$ 29708.05. chave_pessoa = hash de CPF mascarado + nome: homônimos com o mesmo CPF parcial colidem. Vínculos em órgãos diferentes têm o maior risco de serem pessoas distintas.",
+  "impacto": {
+    "valor_mensal": 29708.05,
+    "meses": 2,
+    "valor_potencial": 61937.98,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-08": {
+        "valor_potencial": 32229.93,
+        "valor_envolvido": 0.0
+      },
+      "2026-09": {
+        "valor_potencial": 29708.05,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 53.5,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 53.5,
+      "fatores": {
+        "base": {
+          "pontos": 20.0,
+          "prioridade": 8
+        },
+        "meses": {
+          "meses": 2,
+          "pontos": 6.0,
+          "contados": 2
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 20.0,
+          "pontos_faixa": 20.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 30968.99
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 0.0,
+          "regras": []
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "media",
+      "rebaixada_por_sombra": false
+    }
+  },
+  "tratamento": {
+    "solucao": "Aplicar o teto sobre a soma, após confirmar que é a mesma pessoa",
+    "responsavel": "Folha / Central de Teto",
+    "prazo_triagem": "2026-12-11 20:32:37.148268-03:00",
+    "prazo_decisao": "2027-01-08 20:32:37.148268-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 20:32:37.148156-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 12,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-28 20:33:15.046118-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 13,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "quando": "2026-11-29 00:06:54.664648-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 18,
+        "competencias": [
+          "2026-08"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}

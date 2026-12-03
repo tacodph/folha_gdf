@@ -1,0 +1,184 @@
+{
+  "identificacao": {
+    "id": 485,
+    "chave": "B-01|0100552|01422464",
+    "regra": "B-01",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-08",
+    "competencia_final": "2026-09",
+    "cod_orgao": "0100552",
+    "orgao": "SECRETARIA DE ESTADO DE SAUDE",
+    "matricula": "01422464",
+    "chave_pessoa": "d41b3cc1510cecc2",
+    "trilhas": [
+      "AUD-011",
+      "AUD-017"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Remuneração acima do teto após o redutor"
+  },
+  "divergencia": {
+    "encontrado": "Remuneração após o redutor R$ 95.774,63 acima do teto R$ 46.366,19 (excedente R$ 49.408,44)",
+    "esperado": "Base (bruto sem os componentes fora do teto, menos o redutor) até o teto vigente da categoria",
+    "regra": "Bruto menos redutor acima do teto vigente da categoria"
+  },
+  "evidencia": [
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 73222.47,
+      "cargo": "MEDICO - OTORRINOLARINGOLOGI",
+      "funcao": null,
+      "liquido": 51205.85,
+      "situacao": "ATIVO",
+      "base_teto": 65118.49,
+      "cod_orgao": "0100552",
+      "excedente": 18752.3,
+      "matricula": "01422464",
+      "competencia": "2026-08",
+      "componentes": {
+        "irrf": 17854.81,
+        "beneficios": 640.0,
+        "seg_social": 4161.81,
+        "verbas_eventuais": 7463.98,
+        "remuneracao_basica": 38382.91,
+        "outros_recebimentos": 26735.58
+      },
+      "chave_pessoa": "d41b3cc1510cecc2"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 95774.63,
+      "cargo": "MEDICO - OTORRINOLARINGOLOGI",
+      "funcao": null,
+      "liquido": 59544.84,
+      "situacao": "APOSENTADO",
+      "base_teto": 95774.63,
+      "cod_orgao": "0100552",
+      "excedente": 49408.44,
+      "matricula": "01422464",
+      "competencia": "2026-09",
+      "componentes": {
+        "irrf": 9891.48,
+        "seg_social": 5545.55,
+        "pagamentos_a_maior": 20792.76,
+        "remuneracao_basica": 23398.9,
+        "outros_recebimentos": 72375.73
+      },
+      "chave_pessoa": "d41b3cc1510cecc2"
+    }
+  ],
+  "memoria_calculo": "[2026-08] base = bruto 73222.47 - redutor 0.00 - fora do teto 8103.98 (beneficios, verbas_eventuais, licenca_premio) = 65118.49; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 65118.49 - 46366.19 = R$ 18752.30\n[2026-09] base = bruto 95774.63 - redutor 0.00 - fora do teto 0.00 (beneficios, verbas_eventuais, licenca_premio) = 95774.63; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 95774.63 - 46366.19 = R$ 49408.44",
+  "impacto": {
+    "valor_mensal": 49408.44,
+    "meses": 2,
+    "valor_potencial": 68160.74,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-08": {
+        "valor_potencial": 18752.3,
+        "valor_envolvido": 0.0
+      },
+      "2026-09": {
+        "valor_potencial": 49408.44,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 56.0,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 56.0,
+      "fatores": {
+        "base": {
+          "pontos": 22.5,
+          "prioridade": 9
+        },
+        "meses": {
+          "meses": 2,
+          "pontos": 6.0,
+          "contados": 2
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 20.0,
+          "pontos_faixa": 20.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 34080.37
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 0.0,
+          "regras": []
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "alta",
+      "rebaixada_por_sombra": true
+    }
+  },
+  "tratamento": {
+    "solucao": "Reaplicar o redutor, reclassificar componentes, recalcular competências",
+    "responsavel": "Folha / Central de Teto",
+    "prazo_triagem": "2026-12-11 20:32:36.807588-03:00",
+    "prazo_decisao": "2027-01-08 20:32:36.807588-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 20:32:36.807470-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 12,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-29 00:06:54.088694-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 18,
+        "competencias": [
+          "2026-08"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}

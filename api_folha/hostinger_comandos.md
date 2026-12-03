@@ -48,81 +48,64 @@ rm ~/vifgdf_criar_tabelas.sql
 
 Se só os gatilhos falharem (erro de privilégio `SUPER` ou `TRIGGER`), as tabelas já foram criadas. Nesse caso, a trilha `varredura_evento` fica sem a proteção contra `UPDATE` e `DELETE`.
 
-## 3b. Carga completa no servidor (baixa do portal e grava nas tabelas)
+## 3b. Carga da folha no servidor
 
-O script `carga_mysql.py` roda na Hostinger. Ele faz a carga inteira lá: lista as competências no Portal de Dados Abertos, baixa o CSV que mudou e grava no MySQL. Cada competência entra numa transação, com conferência de linhas, bruto e líquido contra o arquivo. Uma carga que não confere não substitui a anterior. As verificações de qualidade são as mesmas da carga no PostgreSQL.
+Funciona como a carga do Transferegov: um `.env` com a conexão e um comando que faz tudo. O comando baixa do portal o que mudou, grava no MySQL e confere linhas e valores com o arquivo.
 
-Ele só precisa do Python 3.10 ou mais novo e do cliente `mysql`, que já existem no SSH; não usa `pip`.
+### Primeira vez
 
-**Espaço:** cada competência ocupa cerca de 150 MB no banco (com índices). Nove meses dão cerca de 1,5 GB, e o histórico desde 2022 passa de 8 GB. Confira o limite do seu plano em hPanel > Bancos de dados antes de carregar tudo.
-
-### Enviar o script (no seu computador, PowerShell, dentro de `api_folha`)
-
-Só os arquivos que a carga usa; o `.env` e os dados não vão.
+**1. No seu computador** (PowerShell, dentro de `api_folha`): empacota e envia só os arquivos da carga.
 
 ```powershell
-tar -czf carga_mysql.tgz carga_mysql.py nucleo/__init__.py nucleo/util.py nucleo/modelo.py modulos/dados_abertos/fonte.py modulos/dados_abertos/leitor.py
-scp -P 65002 carga_mysql.tgz USUARIO_SSH@IP_SSH:~/
-del carga_mysql.tgz
+tar -czf carga.tgz carga_mysql.py run_carga.sh env-mysql-exemplo.txt nucleo/__init__.py nucleo/util.py nucleo/modelo.py modulos/dados_abertos/fonte.py modulos/dados_abertos/leitor.py
+scp -P 65002 carga.tgz USUARIO_SSH@IP_SSH:~/
+del carga.tgz
 ```
 
-### Preparar (no servidor, uma vez)
+**2. No servidor:** descompacta em `~/folha` e cria o `.env`.
 
 ```bash
-python3 --version          # precisa ser 3.10 ou mais novo; se não for, veja: ls /usr/bin/python3*
-mkdir -p ~/folha && tar -xzf ~/carga_mysql.tgz -C ~/folha && rm ~/carga_mysql.tgz
+mkdir -p ~/folha && tar -xzf ~/carga.tgz -C ~/folha && rm ~/carga.tgz
 cd ~/folha
+cp env-mysql-exemplo.txt .env
+nano .env          # preencha usuário, banco e senha do hPanel > Bancos de dados MySQL; Ctrl+O, Enter, Ctrl+X
+chmod 600 .env     # só você lê
 ```
 
-### Rodar a carga (no servidor)
+**3. Teste e carga:**
 
 ```bash
 cd ~/folha
-export FOLHA_MYSQL_USUARIO=USUARIO_BANCO FOLHA_MYSQL_BANCO=BANCO
-read -rsp 'Senha do banco: ' MYSQL_PWD; echo; export MYSQL_PWD    # só nesta sessão
-
-python3 carga_mysql.py testar      # versão do banco e se as 3 tabelas da carga existem
-
-# carga: roda em segundo plano para não parar se o SSH cair; --apagar-csv libera o disco a cada mês carregado
-nohup python3 carga_mysql.py sincronizar --desde 2026-01 --apagar-csv > carga.log 2>&1 &
-tail -f carga.log                  # acompanha (Ctrl+C sai do tail, a carga continua)
-
-python3 carga_mysql.py cargas      # histórico: id, competência, linhas, bruto, conciliada, ativa
-unset MYSQL_PWD
+bash run_carga.sh testar     # deve dizer: Tabelas da carga encontradas: 3 de 3
+bash run_carga.sh            # carga completa (1 a 3 minutos por mês)
 ```
 
-- Cada competência deve aparecer como `conciliada` no `carga.log`. Exemplo de 2026-09: 264.117 linhas, bruto R$ 3.701.374.122,09.
-- O `sincronizar` só baixa o que mudou no portal desde a última carga, então pode rodar de novo à vontade. Para o histórico todo, use `--desde 2022-01`. Para um mês só, `--competencia 2026-09`. Para recarregar mesmo sem mudança, `--forcar`.
-- O tempo por competência é de 1 a 3 minutos: cerca de 10 s para gerar o SQL e o restante para o MySQL gravar.
+Se fechar o terminal no meio, a carga para. Para rodar em segundo plano, use `nohup bash run_carga.sh > /dev/null 2>&1 &` e acompanhe com `tail -f logs/carga_*.log`.
 
-### Atualização automática todo mês (opcional)
+### Uso no dia a dia
 
-O cron não consegue digitar a senha, então ela precisa ficar num arquivo do servidor que só você lê:
+| Para | Comando (em `~/folha`) |
+|---|---|
+| Carregar o que mudou no portal | `bash run_carga.sh` |
+| Ver o histórico das cargas | `bash run_carga.sh cargas` |
+| Recarregar um mês | `bash run_carga.sh sincronizar --competencia 2026-09 --forcar` |
+| Ver o log | `cat logs/carga_$(date +%F).log` |
+
+Cada competência deve aparecer como `conciliada` no log; em 2026-09 são 264.117 linhas e bruto de R$ 3.701.374.122,09. O `FOLHA_CARGA_DESDE` do `.env` define a partir de que mês carregar. Cada mês ocupa cerca de 150 MB no banco, então confira o limite do plano antes de voltar até 2022.
+
+### Agendamento (cron)
+
+Em hPanel > Avançado > Tarefas Cron, crie uma tarefa diária com o comando:
 
 ```bash
-nano ~/.my.cnf        # escreva as 2 linhas abaixo, com a senha do banco no lugar de SENHA
-#   [client]
-#   password=SENHA
-chmod 600 ~/.my.cnf
+bash /home/USUARIO_SSH/folha/run_carga.sh
 ```
 
-Depois, em hPanel > Avançado > Tarefas Cron, crie uma tarefa diária (o portal publica o mês com atraso variável) com o comando:
-
-```bash
-cd ~/folha && FOLHA_MYSQL_USUARIO=USUARIO_BANCO FOLHA_MYSQL_BANCO=BANCO python3 carga_mysql.py sincronizar --desde 2026-01 --apagar-csv >> ~/folha/carga.log 2>&1
-```
+O atalho escolhe sozinho o Python 3.11 da Hostinger (o `python3` padrão é o 3.6, antigo demais) e grava o log em `~/folha/logs/`.
 
 ### Alternativa: levar do seu PostgreSQL
 
-Se preferir não baixar no servidor, exporte do PostgreSQL local:
-
-```powershell
-python main.py dados_abertos mysql-exportar --desde 2026-01 --ate 2026-09
-ssh -p 65002 USUARIO_SSH@IP_SSH "mkdir -p ~/carga"
-scp -P 65002 dados\mysql\vifgdf_*.sql.gz USUARIO_SSH@IP_SSH:~/carga/
-```
-
-No servidor, carregue com `gunzip -c ~/carga/vifgdf_2026-09.sql.gz | mysql -u USUARIO_BANCO BANCO`.
+Se preferir não baixar no servidor, exporte do PostgreSQL local com `python main.py dados_abertos mysql-exportar --desde 2026-01 --ate 2026-09`. Envie os arquivos de `dados\mysql\` para o servidor e carregue cada um com `gunzip -c ARQUIVO.sql.gz | mysql -u USUARIO_BANCO -p BANCO`.
 
 ## 4. Proteger os relatórios com senha
 

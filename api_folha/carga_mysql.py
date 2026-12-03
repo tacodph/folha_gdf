@@ -5,19 +5,19 @@ As tabelas vêm de sql/mysql/vifgdf_criar_tabelas.sql. Mesmas regras da carga do
 uma transação por competência, conciliação com os totais lidos do arquivo, carga não conciliada não substitui a
 anterior, qualidade em dados_abertos_qualidade.
 
-    export FOLHA_MYSQL_USUARIO=u123_vif FOLHA_MYSQL_BANCO=u123_vifgdf
-    read -rsp 'Senha do banco: ' MYSQL_PWD; echo; export MYSQL_PWD     # senha só na sessão, nunca em arquivo
-    python3 carga_mysql.py testar
-    python3 carga_mysql.py sincronizar --desde 2026-01 --apagar-csv
-    python3 carga_mysql.py cargas
+Configuração no `.env` desta pasta (modelo: env-mysql-exemplo.txt). Uso, pelo atalho que escolhe o Python certo:
+    bash run_carga.sh testar      conexão e tabelas
+    bash run_carga.sh             carga completa (run): baixa o que mudou no portal e grava
+    bash run_carga.sh cargas      histórico das cargas
 
-Arquivos necessários no servidor: este, nucleo/ e modulos/dados_abertos/{fonte,leitor}.py (ver hostinger_comandos.md).
+Arquivos no servidor: este, run_carga.sh, nucleo/ e modulos/dados_abertos/{fonte,leitor}.py (ver hostinger_comandos.md).
 """
 import argparse
 import os
 import re
 import subprocess
 import sys
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -25,6 +25,22 @@ if sys.version_info < (3, 10):
     sys.exit(f"Precisa de Python 3.10 ou mais novo (este é {sys.version.split()[0]}).")
 
 RAIZ = Path(__file__).resolve().parent
+
+
+def ler_env(caminho: Path) -> None:
+    """Lê FOLHA_MYSQL_* e FOLHA_CARGA_* do .env, sem sobrescrever o ambiente (stdlib, sem python-dotenv)."""
+    if not caminho.exists():
+        return
+    for linha in caminho.read_text(encoding="utf-8").splitlines():
+        chave, _, valor = linha.strip().partition("=")
+        if chave.strip().startswith(("FOLHA_MYSQL_", "FOLHA_CARGA_")) and valor:
+            os.environ.setdefault(chave.strip(), valor.strip().strip('"').strip("'"))
+
+
+ler_env(RAIZ / ".env")
+if os.environ.get("FOLHA_MYSQL_SENHA") and not os.environ.get("MYSQL_PWD"):
+    os.environ["MYSQL_PWD"] = os.environ["FOLHA_MYSQL_SENHA"]  # o cliente mysql lê daqui: a senha não aparece na linha de comando
+
 sys.path[:0] = [str(RAIZ), str(RAIZ / "modulos" / "dados_abertos")]  # fonte e leitor sem o __init__ do pacote (FastAPI, DuckDB)
 
 import fonte  # noqa: E402
@@ -173,7 +189,8 @@ def sincronizar(args) -> int:
 
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description="Carga dos dados abertos de remuneração no MySQL/MariaDB.")
-    p.add_argument("comando", choices=["testar", "sincronizar", "carregar", "cargas"])
+    p.add_argument("comando", nargs="?", default="run", choices=["run", "testar", "sincronizar", "carregar", "cargas"],
+                   help="run (padrão) = sincronizar desde FOLHA_CARGA_DESDE, apagando cada CSV depois de carregado")
     p.add_argument("--host", default=os.environ.get("FOLHA_MYSQL_HOST", "localhost"))
     p.add_argument("--usuario", default=os.environ.get("FOLHA_MYSQL_USUARIO"))
     p.add_argument("--banco", default=os.environ.get("FOLHA_MYSQL_BANCO"))
@@ -186,7 +203,11 @@ def main(argv: list[str]) -> int:
     p.add_argument("--apagar-csv", action="store_true", help="apaga o CSV depois de carregar com sucesso (economiza disco)")
     a = p.parse_args(argv)
     if not a.usuario or not a.banco:
-        p.error("defina FOLHA_MYSQL_USUARIO e FOLHA_MYSQL_BANCO (ou --usuario e --banco); a senha vai em MYSQL_PWD")
+        p.error(f"preencha FOLHA_MYSQL_USUARIO, FOLHA_MYSQL_BANCO e FOLHA_MYSQL_SENHA em {RAIZ / '.env'} (modelo: env-mysql-exemplo.txt)")
+    if a.comando == "run":
+        a.desde = a.desde or os.environ.get("FOLHA_CARGA_DESDE") or None
+        a.apagar_csv = True
+        print(f"Carga iniciada em {datetime.now():%d/%m/%Y %H:%M}, desde {a.desde or 'o início'}.")
     try:
         if a.comando == "testar":
             ((versao, tabelas),) = mysql(a, "SELECT VERSION(), (SELECT count(*) FROM information_schema.tables WHERE table_schema = DATABASE() "

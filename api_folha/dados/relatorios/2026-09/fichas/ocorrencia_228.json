@@ -1,0 +1,456 @@
+{
+  "identificacao": {
+    "id": 228,
+    "chave": "B-01|0100007|00462608",
+    "regra": "B-01",
+    "regra_versao": "1.0.0",
+    "competencia_inicial": "2026-01",
+    "competencia_final": "2026-09",
+    "cod_orgao": "0100007",
+    "orgao": "SECRETARIA DE ESTADO DE ECONOMIA DO DISTRITO FEDERAL",
+    "matricula": "00462608",
+    "chave_pessoa": "ca9fd44103b73e25",
+    "trilhas": [
+      "AUD-011",
+      "AUD-017",
+      "AUD-016..018"
+    ],
+    "modo": "sombra",
+    "nome_regra": "Remuneração acima do teto após o redutor"
+  },
+  "divergencia": {
+    "encontrado": "Remuneração após o redutor R$ 150.340,02 acima do teto R$ 46.366,19 (excedente R$ 103.973,83)",
+    "esperado": "Base (bruto sem os componentes fora do teto, menos o redutor) até o teto vigente da categoria",
+    "regra": "Bruto menos redutor acima do teto vigente da categoria"
+  },
+  "evidencia": [
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 49606.32,
+      "cargo": "AUDITOR-FISCAL DA RECEITA DF",
+      "funcao": null,
+      "liquido": 31938.85,
+      "situacao": "ATIVO",
+      "base_teto": 47703.85,
+      "cod_orgao": "0100007",
+      "excedente": 1337.66,
+      "matricula": "00462608",
+      "competencia": "2026-01",
+      "componentes": {
+        "irrf": 10546.64,
+        "beneficios": 640.0,
+        "seg_social": 5858.36,
+        "teto_redutor": 1262.47,
+        "remuneracao_basica": 48966.32
+      },
+      "chave_pessoa": "ca9fd44103b73e25"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 52571.17,
+      "cargo": "AUDITOR-FISCAL DA RECEITA DF",
+      "funcao": null,
+      "liquido": 34238.85,
+      "situacao": "ATIVO",
+      "base_teto": 47703.85,
+      "cod_orgao": "0100007",
+      "excedente": 1337.66,
+      "matricula": "00462608",
+      "competencia": "2026-02",
+      "componentes": {
+        "irrf": 10546.64,
+        "beneficios": 2940.0,
+        "seg_social": 5858.36,
+        "teto_redutor": 1927.32,
+        "remuneracao_basica": 49631.17
+      },
+      "chave_pessoa": "ca9fd44103b73e25"
+    },
+    {
+      "tipo": "regra_sobreposta",
+      "regra": "B-03",
+      "descricao": "Redutor variou +53% (R$ 1.262,47 → R$ 1.927,32) com bruto parecido",
+      "competencia": "2026-02",
+      "memoria_calculo": "2026-01: bruto 49606.32, redutor 1262.47; 2026-02: bruto 52571.17 (+6.0%, limite ±10%), redutor 1927.32 (+52.7%, limite ±30%). Valor envolvido = |variação do redutor| = R$ 664.85",
+      "valor_envolvido": 664.85,
+      "valor_potencial": 0.0
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 77678.46,
+      "cargo": "AUDITOR-FISCAL DA RECEITA DF",
+      "funcao": null,
+      "liquido": 59346.14,
+      "situacao": "ATIVO",
+      "base_teto": 47703.85,
+      "cod_orgao": "0100007",
+      "excedente": 1337.66,
+      "matricula": "00462608",
+      "competencia": "2026-03",
+      "componentes": {
+        "irrf": 10546.64,
+        "beneficios": 2940.0,
+        "seg_social": 5858.36,
+        "teto_redutor": 1927.32,
+        "verbas_eventuais": 25107.29,
+        "remuneracao_basica": 49631.17
+      },
+      "chave_pessoa": "ca9fd44103b73e25"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 52571.17,
+      "cargo": "AUDITOR-FISCAL DA RECEITA DF",
+      "funcao": null,
+      "liquido": 34238.85,
+      "situacao": "ATIVO",
+      "base_teto": 47703.85,
+      "cod_orgao": "0100007",
+      "excedente": 1337.66,
+      "matricula": "00462608",
+      "competencia": "2026-04",
+      "componentes": {
+        "irrf": 10546.64,
+        "beneficios": 2940.0,
+        "seg_social": 5858.36,
+        "teto_redutor": 1927.32,
+        "remuneracao_basica": 49631.17
+      },
+      "chave_pessoa": "ca9fd44103b73e25"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 52571.17,
+      "cargo": "AUDITOR-FISCAL DA RECEITA DF",
+      "funcao": null,
+      "liquido": 34238.85,
+      "situacao": "ATIVO",
+      "base_teto": 47703.85,
+      "cod_orgao": "0100007",
+      "excedente": 1337.66,
+      "matricula": "00462608",
+      "competencia": "2026-05",
+      "componentes": {
+        "irrf": 10546.64,
+        "beneficios": 2940.0,
+        "seg_social": 5858.36,
+        "teto_redutor": 1927.32,
+        "remuneracao_basica": 49631.17
+      },
+      "chave_pessoa": "ca9fd44103b73e25"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 52571.17,
+      "cargo": "AUDITOR-FISCAL DA RECEITA DF",
+      "funcao": null,
+      "liquido": 34238.85,
+      "situacao": "ATIVO",
+      "base_teto": 47703.85,
+      "cod_orgao": "0100007",
+      "excedente": 1337.66,
+      "matricula": "00462608",
+      "competencia": "2026-06",
+      "componentes": {
+        "irrf": 10546.64,
+        "beneficios": 2940.0,
+        "seg_social": 5858.36,
+        "teto_redutor": 1927.32,
+        "remuneracao_basica": 49631.17
+      },
+      "chave_pessoa": "ca9fd44103b73e25"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 52903.59,
+      "cargo": "AUDITOR-FISCAL DA RECEITA DF",
+      "funcao": null,
+      "liquido": 34238.85,
+      "situacao": "ATIVO",
+      "base_teto": 47703.85,
+      "cod_orgao": "0100007",
+      "excedente": 1337.66,
+      "matricula": "00462608",
+      "competencia": "2026-07",
+      "componentes": {
+        "irrf": 10546.64,
+        "beneficios": 2940.0,
+        "seg_social": 5858.36,
+        "teto_redutor": 2259.74,
+        "remuneracao_basica": 49963.59
+      },
+      "chave_pessoa": "ca9fd44103b73e25"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 52903.59,
+      "cargo": "AUDITOR-FISCAL DA RECEITA DF",
+      "funcao": null,
+      "liquido": 34238.85,
+      "situacao": "ATIVO",
+      "base_teto": 47703.85,
+      "cod_orgao": "0100007",
+      "excedente": 1337.66,
+      "matricula": "00462608",
+      "competencia": "2026-08",
+      "componentes": {
+        "irrf": 10546.64,
+        "beneficios": 2940.0,
+        "seg_social": 5858.36,
+        "teto_redutor": 2259.74,
+        "remuneracao_basica": 49963.59
+      },
+      "chave_pessoa": "ca9fd44103b73e25"
+    },
+    {
+      "teto": {
+        "valor": 46366.19,
+        "a_validar": true,
+        "categoria": "geral",
+        "vigencia_fim": null,
+        "vigencia_inicio": "2022-01"
+      },
+      "bruto": 150340.02,
+      "cargo": "AUDITOR-FISCAL DA RECEITA DF",
+      "funcao": null,
+      "liquido": 113976.36,
+      "situacao": "APOSENTADO",
+      "base_teto": 150340.02,
+      "cod_orgao": "0100007",
+      "excedente": 103973.83,
+      "matricula": "00462608",
+      "competencia": "2026-09",
+      "componentes": {
+        "irrf": 6710.8,
+        "seg_social": 3905.57,
+        "pagamentos_a_maior": 25747.29,
+        "remuneracao_basica": 3905.57,
+        "outros_recebimentos": 146434.45
+      },
+      "chave_pessoa": "ca9fd44103b73e25"
+    }
+  ],
+  "memoria_calculo": "[2026-01] base = bruto 49606.32 - redutor 1262.47 - fora do teto 640.00 (beneficios, verbas_eventuais, licenca_premio) = 47703.85; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 47703.85 - 46366.19 = R$ 1337.66\n[2026-02] base = bruto 52571.17 - redutor 1927.32 - fora do teto 2940.00 (beneficios, verbas_eventuais, licenca_premio) = 47703.85; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 47703.85 - 46366.19 = R$ 1337.66\n[2026-03] base = bruto 77678.46 - redutor 1927.32 - fora do teto 28047.29 (beneficios, verbas_eventuais, licenca_premio) = 47703.85; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 47703.85 - 46366.19 = R$ 1337.66\n[2026-04] base = bruto 52571.17 - redutor 1927.32 - fora do teto 2940.00 (beneficios, verbas_eventuais, licenca_premio) = 47703.85; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 47703.85 - 46366.19 = R$ 1337.66\n[2026-05] base = bruto 52571.17 - redutor 1927.32 - fora do teto 2940.00 (beneficios, verbas_eventuais, licenca_premio) = 47703.85; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 47703.85 - 46366.19 = R$ 1337.66\n[2026-06] base = bruto 52571.17 - redutor 1927.32 - fora do teto 2940.00 (beneficios, verbas_eventuais, licenca_premio) = 47703.85; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 47703.85 - 46366.19 = R$ 1337.66\n[2026-07] base = bruto 52903.59 - redutor 2259.74 - fora do teto 2940.00 (beneficios, verbas_eventuais, licenca_premio) = 47703.85; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 47703.85 - 46366.19 = R$ 1337.66\n[2026-08] base = bruto 52903.59 - redutor 2259.74 - fora do teto 2940.00 (beneficios, verbas_eventuais, licenca_premio) = 47703.85; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 47703.85 - 46366.19 = R$ 1337.66\n[2026-09] base = bruto 150340.02 - redutor 0.00 - fora do teto 0.00 (beneficios, verbas_eventuais, licenca_premio) = 150340.02; teto 'geral' vigente desde 2022-01 = 46366.19 (a validar); excedente = 150340.02 - 46366.19 = R$ 103973.83",
+  "impacto": {
+    "valor_mensal": 103973.83,
+    "meses": 9,
+    "valor_potencial": 114675.11,
+    "valor_envolvido": 0.0,
+    "por_competencia": {
+      "2026-01": {
+        "valor_potencial": 1337.66,
+        "valor_envolvido": 0.0
+      },
+      "2026-02": {
+        "valor_potencial": 1337.66,
+        "valor_envolvido": 0.0
+      },
+      "2026-03": {
+        "valor_potencial": 1337.66,
+        "valor_envolvido": 0.0
+      },
+      "2026-04": {
+        "valor_potencial": 1337.66,
+        "valor_envolvido": 0.0
+      },
+      "2026-05": {
+        "valor_potencial": 1337.66,
+        "valor_envolvido": 0.0
+      },
+      "2026-06": {
+        "valor_potencial": 1337.66,
+        "valor_envolvido": 0.0
+      },
+      "2026-07": {
+        "valor_potencial": 1337.66,
+        "valor_envolvido": 0.0
+      },
+      "2026-08": {
+        "valor_potencial": 1337.66,
+        "valor_envolvido": 0.0
+      },
+      "2026-09": {
+        "valor_potencial": 103973.83,
+        "valor_envolvido": 0.0
+      }
+    }
+  },
+  "criticidade": {
+    "classe": "media",
+    "pontuacao": 66.5,
+    "fatores": {
+      "modo": "sombra",
+      "nota": 66.5,
+      "fatores": {
+        "base": {
+          "pontos": 22.5,
+          "prioridade": 9
+        },
+        "meses": {
+          "meses": 9,
+          "pontos": 18.0,
+          "contados": 6
+        },
+        "valor": {
+          "tipo": "potencial",
+          "pontos": 15.0,
+          "pontos_faixa": 15.0,
+          "multiplicador": 1.0,
+          "valor_mensal_medio": 12741.68
+        },
+        "reincidencia": {
+          "pontos": 0.0,
+          "reincidente": false
+        },
+        "outras_regras": {
+          "pontos": 3.5,
+          "regras": [
+            "B-03"
+          ]
+        },
+        "confiabilidade": {
+          "pontos": 7.5,
+          "precisao": null,
+          "decididas": 0,
+          "taxa_usada": 0.5,
+          "confirmadas": 0,
+          "com_historico": false
+        }
+      },
+      "criticidade": "media",
+      "classe_pela_nota": "alta",
+      "rebaixada_por_sombra": true
+    }
+  },
+  "tratamento": {
+    "solucao": "Reaplicar o redutor, reclassificar componentes, recalcular competências",
+    "responsavel": "Folha / Central de Teto",
+    "prazo_triagem": "2026-12-11 20:32:36.807470-03:00",
+    "prazo_decisao": "2027-01-08 20:32:36.807470-03:00"
+  },
+  "historico": [
+    {
+      "quando": "2026-11-28 20:32:36.807470-03:00",
+      "ator": "motor",
+      "acao": "gerada",
+      "detalhe": {
+        "execucao_id": 12,
+        "competencias": [
+          "2026-09"
+        ],
+        "regra_versao": "1.0.0"
+      }
+    },
+    {
+      "quando": "2026-11-29 00:06:54.088694-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 18,
+        "competencias": [
+          "2026-08"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    },
+    {
+      "quando": "2026-11-29 00:31:54.293620-03:00",
+      "ator": "motor",
+      "acao": "repontuada",
+      "detalhe": {
+        "de": {
+          "modo": "sombra",
+          "pontuacao": 56.0,
+          "criticidade": "media"
+        },
+        "para": {
+          "modo": "sombra",
+          "pontuacao": 56.0,
+          "criticidade": "media"
+        },
+        "execucao_id": 21,
+        "prazo_triagem": [
+          "2026-12-11 20:32:36.807588-03:00",
+          "2026-12-11 20:32:36.807470-03:00"
+        ]
+      }
+    },
+    {
+      "quando": "2026-11-29 00:42:33.220863-03:00",
+      "ator": "motor",
+      "acao": "atualizada",
+      "detalhe": {
+        "execucao_id": 26,
+        "competencias": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07"
+        ],
+        "regra_versao": [
+          "1.0.0",
+          "1.0.0"
+        ]
+      }
+    }
+  ],
+  "resultado": {
+    "status": "aberta",
+    "valor_validado": null,
+    "decisor": null
+  }
+}
