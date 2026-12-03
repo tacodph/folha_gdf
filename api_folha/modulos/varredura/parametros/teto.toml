@@ -1,0 +1,36 @@
+# Teto remuneratório usado pelas regras B-01, B-02 e B-03.
+#
+# ATENÇÃO: VALORES PROVISÓRIOS. O teto aplicável no DF deve ser confirmado com a Folha e a PGDF
+# antes de qualquer uso das ocorrências fora do modo sombra.
+#
+# O que os dados mostram (2026-09, linhas com teto_redutor > 0, comando `varredura teto-observado`):
+#   - bruto − redutor se repete em R$ 41.845,49 (422 linhas), R$ 41.766,85 (103) e R$ 44.785,49 (100);
+#   - R$ 41.845,49 é exatamente 90,25% de R$ 46.366,19 (subsídio de desembargador, art. 37, XI e § 12, da CF),
+#     o que sugere que parte dos órgãos aplica esse subteto e não o teto geral;
+#   - R$ 44.785,49 = 41.845,49 + 2.940,00 e R$ 41.766,85 não têm explicação conhecida.
+# Usar R$ 46.366,19 para todos é a escolha conservadora: só aponta o que passa do maior teto possível.
+#
+# Formato:
+#   [[teto]]: um por categoria e vigência. vigencia_fim ausente = vigente. Vigências da mesma categoria
+#             não podem se sobrepor, e a categoria "geral" precisa cobrir toda competência varrida.
+#   [orgaos]: cod_orgao = "categoria". Órgão fora da lista usa "geral". Categoria sem [[teto]] vigente
+#             na competência fica fora das regras (ex.: estatal independente, não sujeita ao teto).
+
+versao = "2026-11-28"
+
+[[teto]]
+categoria = "geral"
+valor = 46366.19
+vigencia_inicio = "2022-01"
+a_validar = true
+fonte = "Subsídio de ministro do STF vigente em 2025-02 (Lei 14.520/2023), aplicado a toda a janela como padrão provisório. Antes de 2025-02 o subsídio era menor: cadastrar as vigências reais."
+
+[orgaos]
+# Candidatas a estatal não dependente (fora do teto pelo art. 37, § 9º), A VALIDAR com a Folha e a PGDF.
+# Para tirá-las do teto, descomente e não cadastre [[teto]] para a categoria "estatal_independente":
+# "0300001" = "estatal_independente"  # BRB
+# "0400001" = "estatal_independente"  # BRB
+# "0400002" = "estatal_independente"  # BRB DTVM
+# "0400003" = "estatal_independente"  # BRB Crédito
+# "0731502" = "estatal_independente"  # CAESB
+# "0550001" = "estatal_independente"  # TERRACAP

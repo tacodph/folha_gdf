@@ -1,0 +1,4 @@
+# Feriados que não contam como dia útil nos prazos da varredura (triagem, decisão).
+# Vazio por padrão: só fins de semana deixam de contar. Preencher com o calendário oficial do GDF, a validar.
+# Formato: datas = ["2026-12-25", "2027-01-01"]
+datas = []

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIF-GDF · Projeto Piloto</title>
+<style>
+:root{--bg:#f2f5f7;--sf:#fff;--ink:#14222b;--mut:#5b6b75;--ln:#d6dee3;--pri:#0f5a66;--crit:#b3261e;--alta:#c2570c;--med:#a07a10;--bx:#5b6b75;--ok:#2f7d4f}
+@media(prefers-color-scheme:dark){:root{--bg:#10181d;--sf:#18232a;--ink:#e6edf1;--mut:#93a4ae;--ln:#2a3a44;--pri:#5cc2d1;--crit:#ff8a80;--alta:#ffab70;--med:#e6c25a;--bx:#93a4ae;--ok:#7fd1a0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--ln);background:var(--sf)}
+h1{font-size:20px;margin:0}h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
+button,select,input{font:inherit;color:inherit}button{border:1px solid var(--pri);background:var(--pri);color:#fff;padding:7px 14px;border-radius:4px;cursor:pointer}
+button.sec{background:transparent;color:var(--pri)}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 24px;max-width:1280px;margin:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--sf);border:1px solid var(--ln);padding:12px 14px;border-radius:4px}.kpi b{display:block;font-size:22px}.kpi span{color:var(--mut);font-size:13px}
+.kpi.dest{border-left:4px solid var(--ok)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:4px;padding:14px;overflow-x:auto}.box h2{font-size:16px;margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--ln);vertical-align:top}th{color:var(--mut);font-weight:600}
+tbody tr.l{cursor:pointer}tbody tr.l:hover,tbody tr.l:focus{background:var(--bg)}.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;border:1px solid currentColor;font-size:12px;white-space:nowrap}
+.Crítica{color:var(--crit)}.Alta{color:var(--alta)}.Média{color:var(--med)}.Baixa{color:var(--bx)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}select{padding:6px;border:1px solid var(--ln);background:var(--sf);border-radius:4px}
+.bar{height:8px;background:var(--pri);border-radius:2px;min-width:2px}
+dialog{border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:6px;width:min(720px,94vw);padding:20px}dialog::backdrop{background:#0008}
+dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:0}dt{color:var(--mut)}dd{margin:0}pre{background:var(--bg);padding:10px;border-radius:4px;white-space:pre-wrap;font-size:13px;margin:0}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:14px}label{font-size:13px;color:var(--mut);display:block}input{padding:6px;border:1px solid var(--ln);background:var(--bg);border-radius:4px}
+#msg{color:var(--crit);min-height:1.4em;margin-top:8px}.aviso{font-size:13px;color:var(--mut)}
+</style></head><body>
+<header><h1>VIF-GDF · Projeto Piloto<small>Varredura em modo somente leitura. A decisão é sempre de agente público competente.</small></h1>
+<div><button id="bv">Executar varredura</button> <button class="sec" id="bd">Gerar dados sintéticos</button> <a href="/api/exportar.csv"><button class="sec" type="button">Exportar CSV</button></a></div></header>
+<main>
+<section class="kpis" id="kpis" aria-label="Indicadores"></section>
+<div class="grid2"><section class="box"><h2>Exposição por órgão</h2><div id="orgs"></div></section>
+<section class="box"><h2>Regras e modo de operação</h2><div id="regs"></div></section></div>
+<section class="box"><h2>Ocorrências priorizadas</h2>
+<div class="filtros"><select id="fc" aria-label="Criticidade"><option value="">Todas as criticidades</option><option>Crítica</option><option>Alta</option><option>Média</option><option>Baixa</option></select>
+<select id="fs" aria-label="Situação"><option value="">Todas as situações</option><option value="aberta">Aberta</option><option value="em_analise">Em análise</option><option value="notificado">Notificado</option><option value="confirmada">Confirmada</option><option value="descartada">Descartada</option><option value="regularizada">Regularizada</option></select>
+<select id="fr" aria-label="Regra"><option value="">Todas as regras</option></select><select id="fo" aria-label="Órgão"><option value="">Todos os órgãos</option></select></div>
+<table><thead><tr><th>Criticidade</th><th>Regra</th><th>Órgão</th><th>Matrícula</th><th>Etapa</th><th class="n">Potencial (R$)</th><th>Situação</th></tr></thead><tbody id="lista"></tbody></table>
+<p class="aviso">Regras em modo sombra geram no máximo criticidade Média até a precisão ser validada pelas decisões do GDF.</p></section>
+</main>
+<dialog id="dlg"></dialog>
+<script>
+const $=s=>document.querySelector(s),R=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={aberta:'Aberta',em_analise:'Em análise',notificado:'Notificado',confirmada:'Confirmada',descartada:'Descartada',regularizada:'Regularizada'};
+const ACAO={em_analise:'Iniciar análise',notificado:'Notificar servidor (contraditório)',confirmada:'Confirmar',descartada:'Descartar',regularizada:'Marcar como regularizada'};
+async function api(u,o){const r=await fetch(u,o);const j=await r.json();if(!r.ok)throw new Error(j.erro||'Falha na requisição');return j}
+function barras(a){const m=Math.max(...a.map(x=>x.v),1);return '<table>'+a.map(x=>`<tr><td>${esc(x.k)}</td><td style="width:45%"><div class="bar" style="width:${x.v/m*100}%"></div></td><td class="n">${R(x.v)}</td></tr>`).join('')+'</table>'}
+async function resumo(){const s=await api('/api/resumo');
+ $('#kpis').innerHTML=[['Matrículas varridas',s.matriculas.toLocaleString('pt-BR')],['Ocorrências',s.ocorrencias],['Valor potencial',R(s.potencial)],['Sob análise',R(s.sob_analise)],['Valor evitado (validado)',R(s.evitado),1],['Valor recuperado (validado)',R(s.recuperado),1],
+ ['Última varredura',s.ultima?`${s.ultima.ms} ms · ${s.ultima.conciliada?'conciliada':'DIVERGENTE'}`:'nenhuma']].map(k=>`<div class="kpi${k[2]?' dest':''}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join('');
+ $('#orgs').innerHTML=barras(s.por_orgao);
+ $('#regs').innerHTML='<table><tr><th>Regra</th><th>Modo</th><th class="n">Qtde</th><th class="n">Conf./Desc.</th></tr>'+s.por_regra.map(r=>`<tr><td title="${esc(r.nome)}"><b>${esc(r.k)}</b> ${esc(r.nome)}</td><td>${esc(r.modo)}</td><td class="n">${r.n}</td><td class="n">${r.conf}/${r.desc}</td></tr>`).join('')+'</table>';
+ if($('#fr').options.length==1){s.por_regra.forEach(r=>$('#fr').add(new Option(r.k+' · '+r.nome,r.k)));s.por_orgao.forEach(o=>$('#fo').add(new Option(o.k,o.k)))}}
+async function lista(){const q=new URLSearchParams({criticidade:$('#fc').value,status:$('#fs').value,regra:$('#fr').value,orgao:$('#fo').value});
+ const d=await api('/api/ocorrencias?'+q);$('#lista').innerHTML=d.length?d.map(o=>`<tr class="l" tabindex="0" data-id="${o.id}"><td><span class="tag ${o.criticidade}">${o.criticidade}</span></td><td>${esc(o.regra)}</td><td>${esc(o.orgao)}</td><td>${esc(o.matricula)}</td><td>${o.etapa}</td><td class="n">${R(o.valor_potencial)}</td><td>${ST[o.status]}</td></tr>`).join(''):'<tr><td colspan="7">Nenhuma ocorrência com esses filtros. Execute a varredura ou ajuste os filtros.</td></tr>'}
+async function abrir(id){const o=await api('/api/ocorrencias/'+id),dg=$('#dlg');
+ dg.innerHTML=`<h2 style="margin-top:0">Ocorrência ${o.id} · ${esc(o.regra)} <span class="tag ${o.criticidade}">${o.criticidade} (${o.pontuacao})</span></h2><dl>
+ <dt>Divergência</dt><dd>${esc(o.descricao)}</dd><dt>Servidor</dt><dd>${esc(o.nome)} · matrícula ${esc(o.matricula)} · CPF ${esc(o.cpf_mask)}</dd><dt>Órgão</dt><dd>${esc(o.orgao)}</dd>
+ <dt>Impacto</dt><dd>${R(o.valor_mensal)}/mês × ${o.meses} competência(s) = <b>${R(o.valor_potencial)}</b> (${o.etapa})</dd><dt>Trilhas</dt><dd>${esc(o.trilhas)}</dd>
+ <dt>Memória de cálculo</dt><dd><pre>${esc(o.memoria)}</pre></dd><dt>Solução</dt><dd>${esc(o.solucao)}<br><small>Responsável: ${esc(o.responsavel)}</small></dd>
+ <dt>Situação</dt><dd>${ST[o.status]}${o.decisor?' · decisor: '+esc(o.decisor):''}</dd><dt>Histórico</dt><dd>${o.eventos.map(e=>`${esc(e.quando)} · ${esc(e.ator)} · ${esc(e.acao)}`).join('<br>')}</dd></dl>
+ ${o.proximos.length?`<div class="acoes"><div><label for="ator">Agente público responsável</label><input id="ator" autocomplete="off"></div><div><label for="vv">Valor validado (R$)</label><input id="vv" type="number" step="0.01" value="${o.valor_potencial}"></div>${o.proximos.map(p=>`<button data-p="${p}" class="${p=='descartada'?'sec':''}">${ACAO[p]}</button>`).join('')}</div>`:''}
+ <div id="msg" role="alert"></div><div class="acoes"><button class="sec" id="fx">Fechar</button></div>`;
+ dg.showModal();$('#fx').onclick=()=>dg.close();
+ dg.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{try{await api(`/api/ocorrencias/${id}/decisao`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:b.dataset.p,ator:$('#ator').value,valor_validado:+$('#vv').value})});dg.close();await Promise.all([resumo(),lista()])}catch(e){$('#msg').textContent=e.message}})}
+$('#lista').addEventListener('click',e=>{const t=e.target.closest('tr.l');if(t)abrir(t.dataset.id)});
+$('#lista').addEventListener('keydown',e=>{if(e.key=='Enter'){const t=e.target.closest('tr.l');if(t)abrir(t.dataset.id)}});
+['fc','fs','fr','fo'].forEach(i=>$('#'+i).onchange=lista);
+$('#bv').onclick=async()=>{$('#bv').disabled=true;try{await api('/api/varredura',{method:'POST',body:'{}'});await Promise.all([resumo(),lista()])}finally{$('#bv').disabled=false}};
+$('#bd').onclick=async()=>{if(!confirm('Recriar a base sintética apaga as ocorrências e decisões atuais. Continuar?'))return;await api('/api/dados-sinteticos',{method:'POST',body:'{}'});await api('/api/varredura',{method:'POST',body:'{}'});await Promise.all([resumo(),lista()])};
+resumo().then(lista);
+</script></body></html>

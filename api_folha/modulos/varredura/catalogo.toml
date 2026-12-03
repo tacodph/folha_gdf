@@ -1,0 +1,434 @@
+# Catálogo de regras do primeiro ciclo da varredura (VIF-GDF), só com o que os dados abertos permitem.
+# Uma tabela [regra.<CÓDIGO>] por regra. Validado por catalogo.py ao carregar.
+#
+# Campos: nome, versao, grupo, trilhas, descricao (o que detecta), evidencia_minima, solucao_padrao,
+# responsavel, prioridade (1 a 10; maior = principal quando duas regras apontam o mesmo fato),
+# criticidade_padrao (critica | alta | media | baixa), tipo_de_valor (potencial | envolvido | nenhum),
+# valor_calculo (como o valor é obtido), esperado (o que seria normal, para a ficha), criticidade_maxima (opcional: classe que a regra nunca passa)
+# e parametros (cada um: valor, a_validar, descricao).
+# A classe da ocorrência vem da pontuação ([pontuacao], abaixo); criticidade_padrao é a referência proposta
+# para a regra e aparece no comando "regras".
+#
+# Toda regra nasce em modo sombra (varredura_regra_estado): não gera Crítica nem Alta até ter precisão validada.
+# prioridade e criticidade_padrao são propostas iniciais da equipe técnica, a validar com a auditoria.
+# Parâmetros com a_validar = true são pontos de partida conservadores: confirmar com a Folha e a PGDF.
+
+# ---------------------------------------------------------------- prazos por criticidade (VIF)
+# Dias úteis a partir da criação da ocorrência (fins de semana não contam; feriados entram no prompt 9).
+# "Decisão antes do fechamento" (Crítica) e "lote mensal" (Baixa) viraram números provisórios.
+
+[prazos]
+critica = { triagem_dias_uteis = 1, decisao_dias_uteis = 5, a_validar = true }
+alta = { triagem_dias_uteis = 3, decisao_dias_uteis = 10, a_validar = false }
+media = { triagem_dias_uteis = 10, decisao_dias_uteis = 30, a_validar = false }
+baixa = { triagem_dias_uteis = 22, decisao_dias_uteis = 60, a_validar = true }
+
+# ---------------------------------------------------------------- pontuação (prompt 7)
+# Nota de 0 a 100 por ocorrência = soma dos fatores abaixo (máximos somam 100). Pesos propostos pela equipe
+# técnica, a validar com a auditoria depois das primeiras decisões.
+
+[pontuacao]
+a_validar = true
+pontos_por_prioridade = 2.5        # base: prioridade da regra (1 a 10) × 2,5 = até 25
+# faixa do valor mensal médio (valor da ocorrência ÷ meses): [a partir de R$, pontos]; até 25
+faixas_valor = [[100, 5], [1000, 10], [5000, 15], [20000, 20], [100000, 25]]
+fator_envolvido = 0.5              # valor envolvido (desvio, não indevido) vale metade da faixa
+pontos_por_mes = 3                 # meses afetados, contados até meses_maximo: até 18
+meses_maximo = 6
+reincidencia = 10                  # o mesmo vínculo já tinha outra ocorrência anterior desta regra
+pontos_por_regra_sobreposta = 3.5  # cada outra regra que apontou o mesmo fato, até regras_sobrepostas_maximo
+regras_sobrepostas_maximo = 2
+confiabilidade = 15                # × precisão histórica da regra (confirmadas ÷ decididas)
+confiabilidade_decisoes_minimas = 5
+confiabilidade_sem_historico = 0.5 # precisão assumida enquanto a regra não tem decisões suficientes
+classes = { critica = 75, alta = 55, media = 35 }   # abaixo de media: baixa
+
+# Modo sombra → produção: só com decisões humanas suficientes e boa precisão. A promoção é sempre manual.
+[promocao]
+decisoes_minimas = 20
+precisao_minima = 0.80
+
+# ---------------------------------------------------------------- fluxo de decisão (prompt 9)
+# Regras cuja confirmação afeta direito do servidor (reposição, suspensão ou cessação de parcela, opção de vínculo):
+# ocorrência histórica dessas regras só é confirmada depois de notificado, com manifestação ou ausência registrada.
+
+[fluxo]
+a_validar = true
+regras_com_contraditorio = ["Q-03", "B-01", "B-02", "H-02", "E-01", "E-02", "J-01", "D-01"]
+prazo_manifestacao_minimo_dias = 10   # dias corridos entre a notificação e o fim do prazo
+
+# ---------------------------------------------------------------- Q: qualidade de dados
+
+[regra.Q-01]
+nome = "Líquido diferente de bruto menos descontos"
+versao = "1.0.0"
+grupo = "qualidade"
+trilhas = ["Etapa 3 do VIF (qualidade)"]
+descricao = "Líquido diferente de bruto menos descontos"
+esperado = "Líquido = bruto − (IRRF + seguridade + teto redutor + outros descontos obrigatórios + pagamentos a maior), com tolerância de R$ 0,05"
+evidencia_minima = "Linha da competência, componentes, diferença"
+solucao_padrao = "Reconciliar com a Folha a regra de cálculo do líquido e corrigir a origem ou o layout de extração"
+responsavel = "Folha / TI"
+prioridade = 3
+criticidade_padrao = "media"
+tipo_de_valor = "envolvido"
+valor_calculo = "|diferença|"
+
+[regra.Q-01.parametros]
+tolerancia = { valor = 0.05, a_validar = true, descricao = "R$ por linha aceitos como arredondamento da origem" }
+amostra_maxima = { valor = 20, a_validar = false, descricao = "linhas de exemplo na evidência da ocorrência-resumo" }
+repeticao_minima = { valor = 20, a_validar = true, descricao = "quantas linhas com a mesma diferença bastam para tratá-la como valor fixo (ex.: R$ 26,33 em 2026-09)" }
+
+[regra.Q-02]
+nome = "Líquido negativo ou bruto zerado em situação com pagamento"
+versao = "1.0.0"
+grupo = "qualidade"
+trilhas = ["Etapa 3", "AUD-088"]
+descricao = "Líquido negativo, ou bruto zero ou negativo em situação com pagamento"
+esperado = "Líquido maior ou igual a zero, e bruto positivo em situação que recebe"
+evidencia_minima = "Linha, situação"
+solucao_padrao = "Verificar se é acerto, reposição ou erro de lançamento; corrigir no sistema de origem"
+responsavel = "Folha"
+prioridade = 4
+criticidade_padrao = "media"
+tipo_de_valor = "envolvido"
+valor_calculo = "valor da linha (líquido ou bruto)"
+
+[regra.Q-02.parametros]
+# Em 2026-09: CEDIDO tem 20 de 43 linhas sem bruto, AFASTADO (sem complemento) 3 de 3.
+situacoes_sem_pagamento = { valor = [
+  "CEDIDO", "DEMITIDO", "AFASTADO", "REQUISITADO", "REQUISITADA",
+  "AFASTADO/LIC. S/ REMUN. P/ CARGO DE DIRETOR CONGLOMERADO",
+  "AFASTADO/CESSÃO DE FUNCIONÁRIOS SEM REMUNERAÇÃO",
+  "AFASTADO/LICENÇA SEM REMUNERAÇÃO PARA FUNÇÃO DE DIRETOR",
+  "AFASTADO/LICENÇA INTERESSE",
+  "AFASTADO/SUSPENSÃO CONTRATO DE TRABALHO",
+  "AFASTADO/SUSPENSÃO POR PAD",
+  "AFASTADO/FALTA NÃO ABONADA",
+], a_validar = true, descricao = "situações (texto original) em que bruto zero é esperado" }
+
+[regra.Q-03]
+nome = "Matrícula duplicada no mesmo órgão e competência"
+versao = "1.1.0"
+grupo = "qualidade"
+trilhas = ["AUD-079..088"]
+descricao = "Matrícula duplicada no mesmo órgão e competência"
+esperado = "Uma linha por matrícula, órgão e competência"
+evidencia_minima = "As linhas duplicadas"
+solucao_padrao = "Eliminar duplicidade ou justificar (ex.: dois cargos legítimos com mesma matrícula)"
+responsavel = "Gestão de Pessoas do órgão / TI"
+prioridade = 6
+criticidade_padrao = "alta"
+tipo_de_valor = "potencial"
+valor_calculo = "valor da linha repetida (mesma pessoa); pessoas diferentes na mesma matrícula vão como envolvido"
+
+[regra.Q-04]
+nome = "Inconsistência cadastral"
+versao = "1.0.0"
+grupo = "qualidade"
+trilhas = ["AUD-084", "AUD-088"]
+descricao = "Situação vazia, código de órgão com mais de um nome (ou o inverso), CPF fora do padrão"
+esperado = "Situação preenchida, um nome por código de órgão (e um código por nome) e CPF mascarado no padrão ***dddddd**"
+evidencia_minima = "Linhas e variantes encontradas"
+solucao_padrao = "Saneamento cadastral em lote e bloqueio na origem"
+responsavel = "Gestão de Pessoas / TI"
+prioridade = 1
+criticidade_padrao = "baixa"
+tipo_de_valor = "nenhum"
+valor_calculo = "sem valor"
+
+[regra.Q-04.parametros]
+padrao_cpf = { valor = '^\*\*\*[0-9]{6}\*\*$', a_validar = false, descricao = "formato do CPF mascarado nos dados abertos" }
+amostra_maxima = { valor = 20, a_validar = false, descricao = "linhas de exemplo na evidência da ocorrência-resumo" }
+
+# ---------------------------------------------------------------- B: teto remuneratório
+# O valor do teto fica em parametros/teto.toml (prompt 4), por categoria e vigência. Nunca no código.
+
+[regra.B-01]
+nome = "Remuneração acima do teto após o redutor"
+versao = "1.0.0"
+grupo = "teto"
+trilhas = ["AUD-011", "AUD-017"]
+descricao = "Bruto menos redutor acima do teto vigente da categoria"
+esperado = "Base (bruto sem os componentes fora do teto, menos o redutor) até o teto vigente da categoria"
+evidencia_minima = "Composição por componente, teto aplicado, excedente"
+solucao_padrao = "Reaplicar o redutor, reclassificar componentes, recalcular competências"
+responsavel = "Folha / Central de Teto"
+prioridade = 9
+criticidade_padrao = "alta"
+tipo_de_valor = "potencial"
+valor_calculo = "excedente × competências"
+
+[regra.B-01.parametros]
+componentes_fora_do_teto = { valor = ["beneficios", "verbas_eventuais", "licenca_premio"], a_validar = true, descricao = "componentes que não entram na base do teto (indenizatórios, 13º e férias, licença-prêmio em pecúnia). Com a lista vazia, base = bruto − redutor" }
+tolerancia = { valor = 0.05, a_validar = true, descricao = "R$ acima do teto aceitos como arredondamento" }
+
+[regra.B-02]
+nome = "Soma dos vínculos acima do teto"
+versao = "1.0.0"
+grupo = "teto"
+trilhas = ["AUD-014"]
+descricao = "Soma dos vínculos da mesma pessoa acima do teto"
+esperado = "Soma das bases dos vínculos da pessoa até o teto, quando a soma se aplica"
+evidencia_minima = "Vínculos, valores e soma"
+solucao_padrao = "Aplicar o teto sobre a soma, após confirmar que é a mesma pessoa"
+responsavel = "Folha / Central de Teto"
+prioridade = 8
+criticidade_padrao = "alta"
+tipo_de_valor = "potencial"
+valor_calculo = "excedente"
+
+[regra.B-02.parametros]
+componentes_fora_do_teto = { valor = ["beneficios", "verbas_eventuais", "licenca_premio"], a_validar = true, descricao = "componentes que não entram na base do teto (indenizatórios, 13º e férias, licença-prêmio em pecúnia). Com a lista vazia, base = bruto − redutor" }
+tolerancia = { valor = 0.05, a_validar = true, descricao = "R$ acima do teto aceitos como arredondamento" }
+vinculos_minimos = { valor = 2, a_validar = false, descricao = "vínculos da mesma chave_pessoa na competência" }
+
+[regra.B-03]
+nome = "Redutor ausente ou com variação brusca"
+versao = "1.0.0"
+grupo = "teto"
+trilhas = ["AUD-016..018"]
+descricao = "Redutor ausente ou muito diferente em relação ao mês anterior para o mesmo vínculo"
+esperado = "Redutor estável quando o bruto do vínculo é parecido com o do mês anterior"
+evidencia_minima = "Série do redutor"
+solucao_padrao = "Revisar o cálculo do redutor na competência"
+responsavel = "Folha / Central de Teto"
+prioridade = 6
+criticidade_padrao = "media"
+tipo_de_valor = "envolvido"
+valor_calculo = "redutor do mês anterior (ou a variação)"
+
+[regra.B-03.parametros]
+variacao_redutor = { valor = 0.30, a_validar = true, descricao = "variação relativa do redutor entre meses consecutivos" }
+bruto_parecido = { valor = 0.10, a_validar = true, descricao = "variação máxima do bruto para considerar o mês comparável" }
+
+# ---------------------------------------------------------------- L: variação atípica
+
+[regra.L-01]
+nome = "Variação atípica do bruto do vínculo"
+versao = "1.0.0"
+grupo = "variacao"
+trilhas = ["AUD-089", "AUD-092"]
+descricao = "Variação do bruto do vínculo acima do limite parametrizado entre competências"
+esperado = "Variação da base do vínculo sobre o mês anterior abaixo do limite parametrizado"
+evidencia_minima = "Série individual"
+solucao_padrao = "Análise dirigida: confirmar ou descartar"
+responsavel = "Auditoria / Folha"
+prioridade = 4
+criticidade_padrao = "media"
+tipo_de_valor = "envolvido"
+valor_calculo = "variação do bruto"
+
+[regra.L-01.parametros]
+variacao_percentual = { valor = 0.40, a_validar = true, descricao = "variação relativa sobre o mês anterior" }
+piso_absoluto = { valor = 5000.0, a_validar = true, descricao = "variação mínima em R$ (3.000 dava ~1% das linhas; 5.000 fica nos maiores valores)" }
+componentes_excluidos = { valor = ["verbas_eventuais", "licenca_premio"], a_validar = true, descricao = "componentes fora da comparação (13º e férias caem em verbas eventuais; H-01, H-02 e I-01 olham esses componentes)" }
+so_aumentos = { valor = true, a_validar = true, descricao = "só aumentos: redução de bruto não é pagamento a maior" }
+
+[regra.L-02]
+nome = "Bruto fora do padrão do grupo comparável"
+versao = "1.0.0"
+grupo = "variacao"
+trilhas = ["AUD-093"]
+descricao = "Bruto fora do padrão do grupo comparável (órgão + cargo + situação)"
+esperado = "Base do vínculo até mediana + k × MAD do grupo comparável (órgão, cargo e situação)"
+evidencia_minima = "Distribuição do grupo, posição do vínculo"
+solucao_padrao = "Análise dirigida"
+responsavel = "Auditoria / Folha"
+prioridade = 4
+criticidade_padrao = "media"
+tipo_de_valor = "envolvido"
+valor_calculo = "bruto acima de mediana + k × MAD"
+
+[regra.L-02.parametros]
+k_mad = { valor = 8.0, a_validar = true, descricao = "múltiplo do desvio absoluto mediano (6 dava 2,8% das linhas)" }
+grupo_minimo = { valor = 30, a_validar = true, descricao = "vínculos mínimos no grupo comparável" }
+componentes_excluidos = { valor = ["verbas_eventuais", "licenca_premio"], a_validar = true, descricao = "componentes fora da comparação (13º e férias caem em verbas eventuais; H-01, H-02 e I-01 olham esses componentes)" }
+mad_minimo_relativo = { valor = 0.10, a_validar = true, descricao = "piso do MAD como fração da mediana (grupos de salário quase igual)" }
+
+[regra.L-03]
+nome = "Crescimento atípico do total do órgão"
+versao = "1.0.0"
+grupo = "variacao"
+trilhas = ["AUD-094"]
+descricao = "Crescimento atípico do total do órgão"
+esperado = "Crescimento do total do órgão explicado pelo número de vínculos"
+evidencia_minima = "Série do órgão"
+solucao_padrao = "Informativo para a liderança"
+responsavel = "Auditoria"
+prioridade = 2
+criticidade_padrao = "baixa"
+criticidade_maxima = "media"
+tipo_de_valor = "envolvido"
+valor_calculo = "crescimento do total do órgão"
+
+[regra.L-03.parametros]
+variacao_percentual = { valor = 0.15, a_validar = true, descricao = "crescimento do total sobre o mês anterior" }
+vinculos_minimos = { valor = 30, a_validar = true, descricao = "órgãos menores oscilam muito e ficam de fora" }
+
+# ---------------------------------------------------------------- I: componentes
+
+[regra.I-01]
+nome = "Componente novo ou fora da faixa histórica do vínculo"
+versao = "1.0.0"
+grupo = "componentes"
+trilhas = ["AUD-064", "AUD-069"]
+descricao = "Componente que aparece pela primeira vez para o vínculo, ou valor fora da faixa histórica dele"
+esperado = "Componente já presente no histórico do vínculo e dentro da faixa histórica dele"
+evidencia_minima = "Série do componente"
+solucao_padrao = "Verificar o fato gerador e o ato que o originou"
+responsavel = "Folha / Gestão de rubricas"
+prioridade = 5
+criticidade_padrao = "media"
+tipo_de_valor = "envolvido"
+valor_calculo = "valor do componente"
+
+[regra.I-01.parametros]
+k_desvio = { valor = 6.0, a_validar = true, descricao = "múltiplo do desvio padrão histórico do vínculo (4 dava 1,05% das linhas)" }
+historico_minimo = { valor = 6, a_validar = true, descricao = "competências de histórico exigidas para a faixa" }
+componentes = { valor = ["hora_extra", "valor_funcao", "comissao_conselheiro", "verbas_judiciais", "licenca_premio", "outros_recebimentos"], a_validar = true, descricao = "componentes analisados. Sem verbas_eventuais: 13º e férias aparecem 'pela primeira vez' todo ano (eram 14 mil alertas por mês); H-01 e H-02 olham esse componente" }
+piso_absoluto = { valor = 3000.0, a_validar = true, descricao = "valor mínimo do componente, e R$ acima da média exigidos na faixa (histórico constante tem desvio zero)" }
+
+[regra.I-02]
+nome = "Crescimento expressivo do gasto de um componente"
+versao = "1.0.0"
+grupo = "componentes"
+trilhas = ["AUD-072"]
+descricao = "Crescimento expressivo do gasto total de um componente"
+esperado = "Crescimento mensal do total do componente no governo abaixo do limite"
+evidencia_minima = "Série do componente"
+solucao_padrao = "Informativo para a liderança"
+responsavel = "Folha"
+prioridade = 2
+criticidade_padrao = "baixa"
+criticidade_maxima = "media"
+tipo_de_valor = "envolvido"
+valor_calculo = "crescimento do total do componente"
+
+[regra.I-02.parametros]
+variacao_percentual = { valor = 0.25, a_validar = true, descricao = "crescimento do total no governo sobre o mês anterior" }
+componentes = { valor = ["remuneracao_basica", "beneficios", "valor_funcao", "comissao_conselheiro", "hora_extra", "verbas_eventuais", "verbas_judiciais", "descontos_a_maior", "licenca_premio", "outros_recebimentos"], a_validar = true, descricao = "componentes acompanhados" }
+
+# ---------------------------------------------------------------- H: eventuais e judiciais
+
+[regra.H-01]
+nome = "Verba eventual ou judicial desproporcional"
+versao = "1.0.0"
+grupo = "eventuais"
+trilhas = ["AUD-056", "AUD-063"]
+descricao = "VERBAS JUDICIAIS, VERBAS EVENTUAIS ou DESCONTOS A MAIOR acima de múltiplo parametrizado da remuneração básica"
+esperado = "Verba judicial, eventual ou descontos a maior até N vezes a remuneração básica"
+evidencia_minima = "Valores e memória de cálculo"
+solucao_padrao = "Revisar o cálculo antes do pagamento; segurar o lançamento até validar"
+responsavel = "Folha / Jurídico"
+prioridade = 7
+criticidade_padrao = "alta"
+tipo_de_valor = "envolvido"
+valor_calculo = "valor do componente"
+
+[regra.H-01.parametros]
+multiplo_basica = { valor = 3.0, a_validar = true, descricao = "vezes a remuneração básica" }
+componentes = { valor = ["verbas_judiciais", "verbas_eventuais", "descontos_a_maior"], a_validar = true, descricao = "componentes analisados" }
+
+[regra.H-02]
+nome = "Valor eventual ou judicial repetido"
+versao = "1.0.0"
+grupo = "eventuais"
+trilhas = ["AUD-060"]
+descricao = "Mesmo valor eventual ou judicial repetido em competências sucessivas"
+esperado = "Verba eventual ou judicial que não se repete ao centavo em meses seguidos (exceto parcela continuada)"
+evidencia_minima = "Série"
+solucao_padrao = "Verificar duplicidade"
+responsavel = "Folha"
+prioridade = 8  # acima do H-01 (7): no mesmo fato, fica a regra que calcula potencial
+criticidade_padrao = "alta"
+tipo_de_valor = "potencial"
+valor_calculo = "repetições (a primeira ocorrência não conta)"
+
+[regra.H-02.parametros]
+repeticoes_minimas = { valor = 2, a_validar = true, descricao = "competências consecutivas com o mesmo valor" }
+componentes = { valor = ["verbas_eventuais", "verbas_judiciais"], a_validar = true, descricao = "componentes analisados" }
+sequencia_maxima = { valor = 3, a_validar = true, descricao = "sequência mais longa é parcela continuada (ex.: decisão judicial paga todo mês), não duplicidade" }
+
+# ---------------------------------------------------------------- E: função e situação
+
+[regra.E-01]
+nome = "Parcela de função sem função informada"
+versao = "1.0.0"
+grupo = "situacao"
+trilhas = ["AUD-031", "AUD-086"]
+descricao = "VALOR DA FUNÇÃO ou COMISSÃO CONSELHEIRO sem função informada, ou função sem valor"
+esperado = "Parcela de função ou comissão com função informada, e função informada com a parcela correspondente"
+evidencia_minima = "Linha"
+solucao_padrao = "Regularizar o ato ou cessar a parcela"
+responsavel = "Gestão de Pessoas / Folha"
+prioridade = 6
+criticidade_padrao = "media"
+tipo_de_valor = "potencial"
+valor_calculo = "valor da parcela (caso a); caso b sem valor, criticidade Baixa"
+
+[regra.E-01.parametros]
+funcoes_sem_funcao = { valor = ["S/NIVEL FUNCAO", "S/ATIVIDADE FUNCAO", "SEM FUNCAO"], a_validar = true, descricao = "textos de função tratados como função vazia (comparados sem acento e sem diferença de maiúsculas)" }
+
+[regra.E-02]
+nome = "Aposentado ou pensionista com parcela de atividade"
+versao = "1.0.0"
+grupo = "situacao"
+trilhas = ["AUD-005", "AUD-076"]
+descricao = "Aposentado ou pensionista com hora extra, valor de função ou comissão"
+esperado = "Aposentado ou pensionista sem hora extra, valor de função ou comissão"
+evidencia_minima = "Linha, situação"
+solucao_padrao = "Cessar a parcela de fato gerador extinto, ou regularizar o ato"
+responsavel = "Previdência / Folha"
+prioridade = 7
+criticidade_padrao = "alta"
+tipo_de_valor = "potencial"
+valor_calculo = "valor da parcela"
+
+[regra.E-02.parametros]
+situacoes_inativas = { valor = ["APOSENTADO", "PENSIONISTA"], a_validar = true, descricao = "categorias de situação (normalizada) tratadas como inativo" }
+situacoes_excluidas = { valor = ["OUTROS", "TRABALHANDO"], a_validar = true, descricao = "situações fora da regra (comparadas pela categoria normalizada)" }
+componentes = { valor = ["hora_extra", "valor_funcao", "comissao_conselheiro"], a_validar = true, descricao = "parcelas de atividade analisadas" }
+
+[regra.J-01]
+nome = "Alteração abrupta de provento de inativo"
+versao = "1.0.0"
+grupo = "inativos"
+trilhas = ["AUD-075"]
+descricao = "Alteração abrupta do provento de aposentado ou pensionista"
+esperado = "Provento do inativo estável entre meses consecutivos, fora dos meses de reajuste geral"
+evidencia_minima = "Série"
+solucao_padrao = "Revisão do provento e do fundamento legal"
+responsavel = "Previdência"
+prioridade = 5
+criticidade_padrao = "media"
+tipo_de_valor = "envolvido"
+valor_calculo = "variação do bruto"
+
+[regra.J-01.parametros]
+variacao_percentual = { valor = 0.25, a_validar = true, descricao = "variação do bruto entre competências consecutivas" }
+competencias_reajuste = { valor = [], a_validar = true, descricao = "competências AAAA-MM de reajuste geral, ignoradas" }
+situacoes_inativas = { valor = ["APOSENTADO", "PENSIONISTA"], a_validar = true, descricao = "categorias de situação (normalizada) tratadas como inativo; precisa valer nos dois meses" }
+componentes_excluidos = { valor = ["verbas_eventuais", "licenca_premio"], a_validar = true, descricao = "fora da base comparada: com verbas eventuais (13º) seriam ~15 mil alertas por mês (13% dos inativos); licença-prêmio de inativo é em geral conversão paga uma vez" }
+
+# ---------------------------------------------------------------- D: acumulação
+
+[regra.D-01]
+nome = "Pessoa com mais de um vínculo pago"
+versao = "1.0.0"
+grupo = "acumulacao"
+trilhas = ["AUD-008"]
+descricao = "Pessoa com dois ou mais vínculos pagos na competência. A compatibilidade da acumulação (cargos acumuláveis, jornada) depende do caso concreto: a regra só sinaliza. O CPF mascarado pode juntar homônimos na mesma chave_pessoa."
+esperado = "Um vínculo pago por pessoa, ou acumulação com compatibilidade comprovada"
+evidencia_minima = "Vínculos"
+solucao_padrao = "Triagem e notificação para opção ou comprovação de compatibilidade (cargos e jornada). A compatibilidade depende do caso concreto; só sinal, severidade baixa."
+responsavel = "Gestão de Pessoas / Corregedoria"
+prioridade = 2
+criticidade_padrao = "baixa"
+criticidade_maxima = "baixa"
+tipo_de_valor = "nenhum"
+valor_calculo = "sem valor"
+
+[regra.D-01.parametros]
+vinculos_minimos = { valor = 2, a_validar = false, descricao = "vínculos pagos da mesma chave_pessoa" }
+destaque_vinculos = { valor = 3, a_validar = false, descricao = "a partir de quantos vínculos a pessoa vai em destaque" }

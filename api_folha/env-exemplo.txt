@@ -1,0 +1,19 @@
+# Copie este arquivo para ".env" (na mesma pasta) e preencha. O .env NÃO vai para o git.
+# Onde gravar: duckdb (arquivo local) ou postgres (banco vifgdf)
+FOLHA_DESTINO=postgres
+
+FOLHA_PG_HOST=localhost
+FOLHA_PG_PORTA=5432
+FOLHA_PG_BANCO=vifgdf
+FOLHA_PG_ESQUEMA=vifgdf
+FOLHA_PG_USUARIO=postgres
+FOLHA_PG_SENHA=
+# disable | allow | prefer | require | verify-full
+FOLHA_PG_SSLMODE=prefer
+
+# Rotas de escrita da varredura (decisões humanas). Desligadas por padrão: a API não tem autenticação.
+# Só ligue (=1) em ambiente controlado. O usuário de escrita só pode ter permissão nas tabelas varredura_*
+# (modelo em sql/varredura_usuario_escrita.sql).
+FOLHA_VARREDURA_ESCRITA=
+FOLHA_PG_USUARIO_ESCRITA=
+FOLHA_PG_SENHA_ESCRITA=
