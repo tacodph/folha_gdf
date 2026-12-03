@@ -6,17 +6,12 @@ import duckdb
 from nucleo.modelo import COMPONENTES
 from nucleo.util import validar_competencia
 from . import leitor
-
-FONTE = "dados_abertos"
-TOLERANCIA = 0.05  # R$ por linha, para arredondamentos da origem
+from .leitor import DESCONTOS, FONTE, PROVENTOS, TOLERANCIA, VERIFICACOES  # noqa: F401 (reexportados)
 
 ESQUEMA = [
     """CREATE TABLE IF NOT EXISTS dados_abertos_qualidade(
   carga_id INTEGER, verificacao TEXT, descricao TEXT, quantidade BIGINT)""",
 ]
-
-PROVENTOS = [c for c, n in COMPONENTES.items() if n == "provento"]
-DESCONTOS = [c for c, n in COMPONENTES.items() if n == "desconto"]
 
 
 def _num(col: str) -> str:
@@ -26,19 +21,6 @@ def _num(col: str) -> str:
 
 def _txt(col: str) -> str:
     return f"NULLIF(TRIM({col}), '')"
-
-
-VERIFICACOES = {
-    "bruto_diferente_soma_proventos": (
-        "Bruto diferente da soma dos componentes de provento",
-        f"ABS(bruto - ({' + '.join(PROVENTOS)})) > {TOLERANCIA}"),
-    "liquido_diferente_bruto_menos_descontos": (
-        "Líquido diferente de bruto menos descontos",
-        f"ABS(liquido - (bruto - ({' + '.join(DESCONTOS)}))) > {TOLERANCIA}"),
-    "liquido_negativo": ("Líquido negativo", "liquido < 0"),
-    "matricula_duplicada": ("Mesma matrícula e órgão mais de uma vez na competência", None),
-    "sem_cpf": ("Linha sem CPF mascarado", "cpf_mascarado IS NULL"),
-}
 
 
 def carregar_arquivo(c: duckdb.DuckDBPyConnection, caminho: Path, competencia: str, versao_origem: str = "") -> dict:

@@ -2,6 +2,8 @@
 import hashlib
 import re
 import unicodedata
+from datetime import date, datetime, timezone
+from decimal import Decimal
 
 
 def sem_acento(texto: str) -> str:
@@ -46,3 +48,23 @@ def chave_pessoa(cpf_mascarado: str, nome: str) -> str:
     """
     base = f"{cpf_mascarado.strip()}|{sem_acento(nome).upper().strip()}"
     return hashlib.sha256(base.encode()).hexdigest()[:16]
+
+
+def literal_mysql(v) -> str:
+    """Valor Python como literal SQL do MySQL."""
+    if v is None:
+        return "NULL"
+    if isinstance(v, bool):
+        return "1" if v else "0"
+    if isinstance(v, (int, Decimal)):
+        return str(v)
+    if isinstance(v, float):
+        return repr(v)
+    if isinstance(v, datetime):  # timestamptz vai em UTC; o arquivo faz SET time_zone = '+00:00'
+        if v.tzinfo:
+            v = v.astimezone(timezone.utc).replace(tzinfo=None)
+        return f"'{v:%Y-%m-%d %H:%M:%S.%f}'"
+    if isinstance(v, date):
+        return f"'{v:%Y-%m-%d}'"
+    s = str(v).replace("\\", "\\\\").replace("'", "\\'").replace("\n", "\\n").replace("\r", "\\r").replace("\x00", "\\0")
+    return f"'{s}'"

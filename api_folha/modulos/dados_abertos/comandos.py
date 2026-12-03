@@ -174,6 +174,29 @@ def pg_cargas(cfg: Config, argv: list[str]) -> int:
     return 0
 
 
+def mysql_exportar(cfg: Config, argv: list[str]) -> int:
+    """Gera um .sql.gz por competência com a carga ativa do PostgreSQL, para carregar num MySQL/MariaDB."""
+    p = argparse.ArgumentParser(prog="dados_abertos mysql-exportar",
+                                description="Exporta a carga do PostgreSQL para arquivos .sql.gz do MySQL (ver hostinger_comandos.md).")
+    _args_periodo(p)
+    p.add_argument("--saida", type=Path, help="pasta (padrão: dados/mysql/)")
+    a = p.parse_args(argv)
+    from nucleo import postgres
+    from nucleo.config import RAIZ
+    from . import exportar_mysql
+    pasta = a.saida or RAIZ / "dados" / "mysql"
+    with postgres.conectar(cfg) as conn:
+        comps = [c for c in exportar_mysql.competencias(conn, cfg.pg_esquema)
+                 if (not a.competencia or c == a.competencia) and (not a.desde or c >= a.desde) and (not a.ate or c <= a.ate)]
+        if not comps:
+            print("Nenhuma carga ativa no período.")
+            return 1
+        for comp in comps:
+            caminho, n = exportar_mysql.exportar(conn, cfg.pg_esquema, comp, pasta)
+            print(f"{comp}: {n} linhas -> {caminho} ({caminho.stat().st_size / 1e6:.1f} MB)")
+    return 0
+
+
 def cargas(cfg: Config, argv: list[str]) -> int:
     with banco.sessao(cfg.banco, somente_leitura=True) as c:
         for r in banco.linhas(c, "SELECT id, referencia, linhas_carregadas, bruto_carregado, conciliada, ativa, iniciada_em "
@@ -183,4 +206,4 @@ def cargas(cfg: Config, argv: list[str]) -> int:
 
 
 COMANDOS = {"recursos": recursos, "baixar": baixar, "carregar": carregar, "sincronizar": sincronizar, "cargas": cargas,
-            "pg-testar": pg_testar, "pg-criar": pg_criar, "pg-cargas": pg_cargas}
+            "pg-testar": pg_testar, "pg-criar": pg_criar, "pg-cargas": pg_cargas, "mysql-exportar": mysql_exportar}

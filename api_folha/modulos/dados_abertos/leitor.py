@@ -5,7 +5,27 @@ vírgula (',00'), textos com espaços à direita, CPF mascarado (***123456**).
 """
 from pathlib import Path
 
+from nucleo.modelo import COMPONENTES
 from nucleo.util import normalizar_cabecalho, numero_br
+
+# Só biblioteca padrão neste arquivo: ele também é usado por carga_mysql.py, que roda em servidor sem as dependências da API.
+FONTE = "dados_abertos"
+TOLERANCIA = 0.05  # R$ por linha, para arredondamentos da origem
+PROVENTOS = [c for c, n in COMPONENTES.items() if n == "provento"]
+DESCONTOS = [c for c, n in COMPONENTES.items() if n == "desconto"]
+
+# Verificações de qualidade gravadas em dados_abertos_qualidade (SQL válido em DuckDB, PostgreSQL e MySQL).
+VERIFICACOES = {
+    "bruto_diferente_soma_proventos": (
+        "Bruto diferente da soma dos componentes de provento",
+        f"ABS(bruto - ({' + '.join(PROVENTOS)})) > {TOLERANCIA}"),
+    "liquido_diferente_bruto_menos_descontos": (
+        "Líquido diferente de bruto menos descontos",
+        f"ABS(liquido - (bruto - ({' + '.join(DESCONTOS)}))) > {TOLERANCIA}"),
+    "liquido_negativo": ("Líquido negativo", "liquido < 0"),
+    "matricula_duplicada": ("Mesma matrícula e órgão mais de uma vez na competência", None),
+    "sem_cpf": ("Linha sem CPF mascarado", "cpf_mascarado IS NULL"),
+}
 
 # Cabeçalho normalizado da fonte -> coluna canônica
 MAPA = {

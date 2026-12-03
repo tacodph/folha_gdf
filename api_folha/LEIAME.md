@@ -78,6 +78,8 @@ python main.py dados_abertos pg-criar                 # cria esquema e tabelas (
 python main.py dados_abertos sincronizar --desde 2026-01 --destino postgres
 python main.py dados_abertos carregar --arquivo "C:\\caminho\\arquivo.csv" --competencia 2026-09 --destino postgres
 python main.py dados_abertos pg-cargas
+python main.py dados_abertos mysql-exportar --desde 2026-01 --ate 2026-09   # .sql.gz por competência para MySQL/MariaDB (ver hostinger_comandos.md)
+# carga direto num servidor só com MySQL (ex.: Hostinger), sem pip: python3 carga_mysql.py sincronizar (ver hostinger_comandos.md)
 ```
 
 Tabelas criadas no esquema `vifgdf`: `carga` (uma linha por arquivo, com os totais da origem e do banco), `remuneracao` (uma linha por vínculo e competência, as mesmas colunas de `nucleo/modelo.py`), `dados_abertos_qualidade` e a visão `remuneracao_item` (um componente por linha).
